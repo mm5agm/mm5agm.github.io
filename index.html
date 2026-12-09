@@ -820,7 +820,10 @@
                             Choose your HDMI capture dongle once, in Settings or the Setup Wizard, and the
                             picture starts by itself. It's on the Classic, Experimental and Radio pages, and
                             each can pop it out into a window of its own, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre21" target="_blank" rel="noopener">v2.5.7-pre21</a>.</p>
+                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre21" target="_blank" rel="noopener">v2.5.7-pre21</a>.
+                            On the Radio page, popping it out puts the SDR spectrum back on the board, so you can
+                            watch the SDRs and the radio's screen side by side, in YWC
+                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>.</p>
                     </div>
                     <div class="card">
                         <h3>Remote audio</h3>
@@ -1006,6 +1009,12 @@
                         the top right of the FT8 Tiles page, and opens a page with two big keys, Close YWC and
                         Cancel. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
                     </p>
+                    <p>
+                        It works the other way too. If another program already has the COM port when YWC starts, or
+                        the port isn't there yet, YWC says which it is, keeps trying, and connects by itself as soon
+                        as the port is free, with a Reconnect now key to try at once. In YWC
+                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>.
+                    </p>
                     <figure>
                         <a class="shot" href="pictures/Close_YWC.png?v=1" target="_blank" rel="noopener">
                             <img src="pictures/Close_YWC.png?v=1"
@@ -1014,6 +1023,17 @@
                         </a>
                         <figcaption class="note">Manual: <a href="https://github.com/mm5agm/Yaesu_Web_Control/blob/develop/USER_MANUAL.md#4-starting-the-application" target="_blank" rel="noopener">Starting the application</a></figcaption>
                     </figure>
+                </div>
+
+                <div class="block">
+                    <h3 id="backup-restore">Backup &amp; Restore: pick a saved backup</h3>
+                    <p>
+                        Settings, Backup lists every backup YWC has saved, newest first, with the date and size.
+                        Press Import this one beside the one you want: no hunting for the folder in a file picker.
+                        A backup kept somewhere else, such as on a USB stick, still imports with Import from another
+                        file. In YWC
+                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>.
+                    </p>
                 </div>
 
                 <div class="block">
