@@ -367,6 +367,7 @@ table.chart th { color: var(--muted); font-weight: 600; }
 /* Keep the column headings in view under the sticky site header. */
 table.chart thead th { position: sticky; top: 61px; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--border); }
 table.chart td:nth-child(n+2), table.chart th:nth-child(n+2) { width: 22%; }
+table.chart tr.section td { padding-top: 20px; }
 
 @media (max-width: 600px) {
     nav a { margin-left: 10px; font-size: 0.85rem; }
@@ -375,3 +376,9 @@ table.chart td:nth-child(n+2), table.chart th:nth-child(n+2) { width: 22%; }
     header { position: static; }
     table.chart thead th { top: 0; }
 }
+
+/* ---------- Home page: the programs come first ---------- */
+section.product.programs-first { border-top: none; padding-top: 40px; }
+.intro { text-align: center; margin: 0 auto 32px; max-width: 760px; }
+.intro h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 8px 0 10px; }
+.intro p { color: var(--muted); font-size: 1.05rem; margin: 0; }

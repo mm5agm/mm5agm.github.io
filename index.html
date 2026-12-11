@@ -17,9 +17,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=optional"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=2">
+    <link rel="stylesheet" href="css/site.css?v=3">
 </head>
 
 <body>
@@ -28,8 +28,8 @@
         <div class="wrap">
             <a class="logo" href="index.html">MM5AGM</a>
             <nav>
-                <a href="features/index.html">Features</a>
                 <a href="#programs">Programs</a>
+                <a href="features/index.html">Features</a>
                 <a href="acc/index.html">ACC scope</a>
                 <a href="#about">About</a>
             </nav>
@@ -37,27 +37,17 @@
     </header>
 
     <main>
-        <!-- ---------- Hero ---------- -->
-        <section class="hero">
+        <!-- ---------- The programs (the page opens on these) ---------- -->
+        <section class="product programs-first" id="programs">
             <div class="wrap">
-                <div class="eyebrow">Amateur Radio Software</div>
-                <h1>Run your transceiver from any browser</h1>
-                <p>
-                    Yaesu Web Control and Icom Web Control put your radio on your PC, tablet or phone:
-                    a live spectrum, meters, CW reading and sending, RTTY decoding, DX spots, your logger
-                    and more. Both are free and open source, with no account and no cloud.
-                </p>
-                <div class="buttons">
-                    <a class="btn primary" href="features/index.html">See what they can do</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download YWC</a>
-                    <a class="btn" href="https://github.com/mm5agm/Icom_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download IWC</a>
+                <div class="intro">
+                    <div class="eyebrow">Amateur Radio Software</div>
+                    <h1>Run your transceiver from any browser</h1>
+                    <p>
+                        Your radio on your PC, tablet or phone. Free and open source, with no account and no cloud.
+                        <a href="features/index.html">See what they can do</a>.
+                    </p>
                 </div>
-            </div>
-        </section>
-
-        <!-- ---------- The programs ---------- -->
-        <section class="product" id="programs">
-            <div class="wrap">
                 <div class="products">
 
                     <div class="product-card" id="ywc">
@@ -66,7 +56,7 @@
                             <span class="tag">YWC</span>
                         </div>
                         <a class="shot" href="pictures/Radio_Both_SDRs.png?v=3" target="_blank" rel="noopener">
-                            <img src="pictures/Radio_Both_SDRs.png?v=3"
+                            <img width="1530" height="1130" src="pictures/Radio_Both_SDRs.png?v=3"
                                 alt="YWC Radio panel on an FTdx101MP, with an SDR spectrum and waterfall for Main on 20 m FT8 and Sub on 40 m FT8 one above the other">
                         </a>
                         <p>
@@ -96,7 +86,7 @@
                             <span class="tag">IWC</span>
                         </div>
                         <a class="shot" href="pictures/IWC_Radio_Panel.png?v=3" target="_blank" rel="noopener">
-                            <img src="pictures/IWC_Radio_Panel.png?v=3"
+                            <img width="1600" height="1000" src="pictures/IWC_Radio_Panel.png?v=3"
                                 alt="IWC Radio panel on an IC-7300 MkII, with VFO A on 14.074 MHz showing FT8 signals on the CI-V scope and waterfall, VFO B on 40 m, the TUNE and TX keys and the main dial"
                                 loading="lazy">
                         </a>
@@ -126,7 +116,7 @@
                             <span class="tag">Experiment</span>
                         </div>
                         <a class="shot" href="pictures/ACC_Waterfall.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/ACC_Waterfall.png?v=1"
+                            <img width="1708" height="859" src="pictures/ACC_Waterfall.png?v=1"
                                 alt="Live from the FTdx101MP's ACC socket: Main on 14,074 kHz and Sub on 7,074 kHz, each a trace above a waterfall, with the FT8 signals on each band"
                                 loading="lazy">
                         </a>
