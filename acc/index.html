@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yaesu ACC Spectrum – the FTdx101 and FTDX10 scope from the ACC socket</title>
+    <meta name="description"
+        content="Read the FTdx101 or FTDX10 scope from the ACC socket with an ESP32-S3 board: Main and Sub spectrum, waterfall and audio scope, with no SDR.">
+
+    <meta property="og:title" content="Yaesu ACC Spectrum">
+    <meta property="og:description"
+        content="The FTdx101 and FTDX10 scope from the ACC socket, with an ESP32-S3 board. No SDR.">
+    <meta property="og:image" content="https://mm5agm.co.uk/pictures/ACC_Waterfall.png?v=1">
+    <meta property="og:url" content="https://mm5agm.co.uk/acc/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=optional"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap">
+            <a class="logo" href="../index.html">MM5AGM</a>
+            <nav>
+                <a href="../index.html#programs">Programs</a>
+                <a href="../features/index.html">Features</a>
+                <a class="here" href="index.html">ACC scope</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="product" id="acc" style="border-top:0">
+            <div class="wrap">
+                <div class="product-head">
+                    <h1 style="margin:0">Yaesu ACC Spectrum</h1>
+                    <span class="tag">Experiment</span>
+                </div>
+                <p class="lead">
+                    The FTdx101 sends its own scope data out of the ACC socket on the back. With an
+                    ESP32-S3 board, a cable, six resistors and a link wire, I read it on the PC over USB: the Main and
+                    Sub spectrum, 25 times a second, with the frequencies, the span and the audio scope,
+                    all from the radio's own data. No SDR, no IF tap and nothing inside the radio.
+                    It's receive-only: nothing here keys the radio.
+                </p>
+                <p>
+                    <strong>The FTDX10 works too</strong>, with the same board, wiring and firmware. The viewer
+                    tells the two radios apart on its own and shows the FTDX10's one receiver. It's in the
+                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/viewer-v1.1.0-pre4" target="_blank" rel="noopener">viewer 1.1.0-pre4</a>
+                    pre-release, and in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
+                    FTDX10 support is the work of
+                    <a href="https://github.com/Eugen68" target="_blank" rel="noopener">Eugene YO9VA</a>,
+                    from captures on his own radio. He has since found where the FTDX10 keeps its audio
+                    scope settings, so the attenuators and timebase show for it too: in library 0.4.1 on
+                    nuget.org, in viewer 1.1.0-pre4, and in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
+                </p>
+                <p>
+                    <strong>The scope on a web page, over Wi-Fi.</strong> With
+                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/firmware-v3.0.7" target="_blank" rel="noopener">firmware 3.0.7</a>,
+                    the board joins your home network, and any browser on it can show the scope, the
+                    waterfall and the audio scope for Main and Sub: a phone, a tablet or another PC, with
+                    nothing to install. USB works as before, at the same time. The Wi-Fi firmware is
+                    Eugene's work too, and ACC Firmware Flasher in
+                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/viewer-v1.1.0-pre5" target="_blank" rel="noopener">viewer 1.1.0-pre5</a>
+                    comes with it.
+                </p>
+                <p class="note">
+                    Most of this project was written by Claude, Anthropic's AI model, working in Claude Code.
+                    I gave the guidance and suggestions, did the hands-on testing at the bench, and took the
+                    oscilloscope traces.
+                </p>
+                <div class="badges">
+                    <img src="https://img.shields.io/github/v/release/mm5agm/Yaesu_ACC_Spectrum?style=flat-square&label=Latest&display_name=release"
+                        alt="Latest release of ACC Spectrum Viewer">
+                    <img src="https://img.shields.io/badge/Licence-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
+                    <img src="https://img.shields.io/badge/Library-LGPL--3.0-blue?style=flat-square" alt="Library LGPL-3.0">
+                </div>
+
+                <div class="views">
+                    <input type="radio" name="views-acc" id="views-acc-1" checked>
+                    <input type="radio" name="views-acc" id="views-acc-2">
+                    <input type="radio" name="views-acc" id="views-acc-3">
+                    <input type="radio" name="views-acc" id="views-acc-4">
+                    <input type="radio" name="views-acc" id="views-acc-5">
+                    <div class="view-tabs">
+                        <label for="views-acc-1">Waterfall</label>
+                        <label for="views-acc-2">3DSS</label>
+                        <label for="views-acc-3">Audio</label>
+                        <label for="views-acc-4">Wiring</label>
+                        <label for="views-acc-5">Wi-Fi</label>
+                    </div>
+                    <a class="shot" href="../pictures/ACC_Waterfall.png?v=1" target="_blank" rel="noopener">
+                        <img width="1708" height="859" src="../pictures/ACC_Waterfall.png?v=1"
+                            alt="Live from the FTdx101MP's ACC socket: Main on 14,074 kHz and Sub on 7,074 kHz, each a trace above a waterfall, with the FT8 signals on each band"
+                            loading="lazy">
+                    </a>
+                    <a class="shot" href="../pictures/ACC_3DSS.png?v=1" target="_blank" rel="noopener">
+                        <img width="1708" height="859" src="../pictures/ACC_3DSS.png?v=1"
+                            alt="The same two bands in a 3DSS view: the last 40 traces stacked in perspective, the FT8 signals standing up as a ridge on each"
+                            loading="lazy">
+                    </a>
+                    <a class="shot" href="../pictures/ACC_Audio.png?v=1" target="_blank" rel="noopener">
+                        <img width="1296" height="914" src="../pictures/ACC_Audio.png?v=1"
+                            alt="The viewer with the audio scopes beside the scopes: Main on 14,074 kHz and Sub on 18,100 kHz FT8, each AF-FFT from 0 to 4 kHz above an audio waterfall, where the FT8 stations are vertical stripes and the gaps between cycles are dark lines across"
+                            loading="lazy">
+                    </a>
+                    <a class="shot" href="../pictures/ACC_Wiring.jpg?v=1" target="_blank" rel="noopener">
+                        <img width="1200" height="1462" src="../pictures/ACC_Wiring.jpg?v=1"
+                            alt="The ESP32-S3 on a screw-terminal board, with each ACC pin's wire and its 470 ohm series resistor labelled"
+                            loading="lazy">
+                    </a>
+                    <a class="shot" href="../pictures/ACC_WiFi.png?v=1" target="_blank" rel="noopener">
+                        <img width="1400" height="1000" src="../pictures/ACC_WiFi.png?v=1"
+                            alt="The board's own web page in a browser over Wi-Fi, at 26 frames a second from the FTdx101: Main on 14,099 kHz and Sub on 14,074 kHz FT8, each a trace above a waterfall, with each receiver's audio scope beside it"
+                            loading="lazy">
+                    </a>
+                </div>
+                <p class="note">
+                    The wire colours in the wiring picture are from a ready-made 13-pin plug with wires made by
+                    Icom, the ACC lead for the IC-7300MK2. Another lead may use other colours, so go by the pin
+                    numbers.
+                </p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Main and Sub, from the radio</h3>
+                        <p>850 points a row for each receiver, with the VFO, the span and Center, Cursor or
+                            Fix all in the radio's own data, so there's no CAT polling and Cursor and Fix
+                            work too.</p>
+                    </div>
+                    <div class="card">
+                        <h3>A viewer that checks your wiring</h3>
+                        <p>ACC Spectrum Viewer for Windows finds the board, shows Main and Sub with a
+                            3DSS view, and checks the wiring wire by wire. ACC Firmware Flasher comes
+                            with it, so the firmware goes on with nothing else to install.</p>
+                    </div>
+                    <div class="card">
+                        <h3>The audio scope, as a waterfall</h3>
+                        <p>Each receiver's AF-FFT, 0 to 4 kHz, comes from the ACC socket too, with an
+                            audio waterfall under it that holds a whole FT8 cycle: every station is a
+                            stripe. The radio's oscilloscope is a click away. In the viewer's 1.1.0
+                            pre-release, and in YWC's MULTI group in v2.5.6.</p>
+                    </div>
+                    <div class="card">
+                        <h3>My own firmware</h3>
+                        <p>Written from scratch for the ESP32-S3, one file to flash. It also counts the
+                            signals on each wire, to check the wiring. From version 3 it serves the
+                            scope over Wi-Fi as well, thanks to Eugene YO9VA.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Every line on an oscilloscope</h3>
+                        <p>Each line of the ACC socket was measured before anything was connected, with
+                            and without the ESP32, and every trace is published. All of them are 3.3 V
+                            logic on the FTdx101MP.</p>
+                    </div>
+                    <div class="card">
+                        <h3>As good as an SDR, at some spans</h3>
+                        <p>Against two SDRplay receivers on the radio's IF outputs, the ACC scope with
+                            Refine showed more weak signals at 1&ndash;2 kHz and from 200 kHz to 1 MHz,
+                            the same at 5&ndash;20 kHz, and fewer at 50&ndash;100 kHz. The SDR follows
+                            changes faster and goes wider than 1 MHz.</p>
+                    </div>
+                    <div class="card">
+                        <h3>In Yaesu Web Control, and other programs</h3>
+                        <p>YWC v2.5.5 shows it in its spectrum panels, with Refine
+                            and a warning when the radio's scope LEVEL is too low. The .NET library is
+                            on <a href="https://www.nuget.org/packages/YaesuAccScope" target="_blank" rel="noopener">nuget.org</a>
+                            under the LGPL, and the data format is written down for any language.</p>
+                    </div>
+                </div>
+
+                <div class="specs">
+                    <div>
+                        <h4>Tested on</h4>
+                        <div class="chips">
+                            <span class="chip">FTdx101MP</span>
+                        </div>
+                        <p class="note">The FTdx101D should be the same, but I haven't been able to try one.</p>
+                    </div>
+                    <div>
+                        <h4>You need</h4>
+                        <div class="chips">
+                            <span class="chip">ESP32-S3 board</span>
+                            <span class="chip">13-pin mini-DIN cable</span>
+                            <span class="chip">Six 470 ohm resistors</span>
+                            <span class="chip">A short link wire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="note" style="margin-bottom:20px">
+                    <strong>This is an experiment, and you wire your radio at your own risk.</strong>
+                    One ACC pin carries 13.8 V and two key the transmitter, so follow the bench notes in the
+                    project before you plug anything in.
+                </p>
+
+                <div class="buttons" style="justify-content:flex-start">
+                    <a class="btn primary" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum" target="_blank" rel="noopener">The project on GitHub</a>
+                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/latest" target="_blank" rel="noopener">Viewer and firmware</a>
+                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/docs/setup-guide.md" target="_blank" rel="noopener">Setup guide</a>
+                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/docs/best-picture.md" target="_blank" rel="noopener">Getting the best picture</a>
+                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/library/README.md" target="_blank" rel="noopener">The library</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© MM5AGM · 73</span>
+            <span>
+                <a href="../index.html">Home</a>
+                · <a href="https://github.com/mm5agm" target="_blank" rel="noopener">github.com/mm5agm</a>
+                · <a href="https://www.facebook.com/groups/yaesuicomwebcontrol" target="_blank" rel="noopener">Facebook group</a>
+            </span>
+        </div>
+    </footer>
+
+</body>
+
+</html>
