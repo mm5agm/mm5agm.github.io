@@ -364,9 +364,14 @@ section.group > .wrap > h2 { margin: 0 0 4px; font-size: 1.75rem; }
 table.chart { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-size: 0.95rem; }
 table.chart th, table.chart td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.chart th { color: var(--muted); font-weight: 600; }
+/* Keep the column headings in view under the sticky site header. */
+table.chart thead th { position: sticky; top: 61px; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--border); }
 table.chart td:nth-child(n+2), table.chart th:nth-child(n+2) { width: 22%; }
 
 @media (max-width: 600px) {
     nav a { margin-left: 10px; font-size: 0.85rem; }
     header .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+    /* The wrapped header's height varies, so let it scroll away and pin the chart headings at the top. */
+    header { position: static; }
+    table.chart thead th { top: 0; }
 }
