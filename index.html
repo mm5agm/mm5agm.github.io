@@ -19,321 +19,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
         rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #0e1116;
-            --panel: #161b22;
-            --panel-2: #1c222b;
-            --border: #2a313c;
-            --text: #e6e9ee;
-            --muted: #9aa4b2;
-            --amber: #f5a623;
-            --cyan: #4fc3f7;
-            --radius: 12px;
-            --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Inter, system-ui, "Segoe UI", sans-serif;
-            line-height: 1.6;
-        }
-
-        a { color: var(--cyan); }
-
-        img { max-width: 100%; height: auto; display: block; }
-
-        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-        /* ---------- Header ---------- */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(14, 17, 22, 0.9);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        header .wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-        }
-
-        .logo {
-            font-family: var(--mono);
-            font-weight: 700;
-            font-size: 1.25rem;
-            letter-spacing: 0.08em;
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        nav a {
-            color: var(--muted);
-            text-decoration: none;
-            margin-left: 24px;
-            font-weight: 500;
-        }
-
-        nav a:hover { color: var(--text); }
-
-        /* ---------- Hero ---------- */
-        .hero { padding: 80px 0 56px; text-align: center; }
-
-        .eyebrow {
-            font-family: var(--mono);
-            color: var(--amber);
-            letter-spacing: 0.15em;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.25rem);
-            line-height: 1.15;
-            margin: 12px 0 16px;
-        }
-
-        .hero p {
-            color: var(--muted);
-            font-size: 1.15rem;
-            max-width: 680px;
-            margin: 0 auto 32px;
-        }
-
-        .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid var(--border);
-            color: var(--text);
-            background: var(--panel-2);
-        }
-
-        .btn:hover { border-color: var(--muted); }
-
-        .btn.primary { background: var(--amber); border-color: var(--amber); color: #111; }
-
-        .btn.primary:hover { filter: brightness(1.08); }
-
-        /* ---------- Product sections ---------- */
-        section.product {
-            padding: 64px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .product-head {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
-        }
-
-        .product-head h2 { margin: 0; font-size: 2rem; }
-
-        .tag {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            color: var(--amber);
-            border: 1px solid var(--amber);
-            border-radius: 4px;
-            padding: 2px 8px;
-        }
-
-        .lead { color: var(--muted); font-size: 1.1rem; max-width: 760px; }
-
-        .views { margin: 32px 0; }
-
-        .view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-
-        .view-tabs label {
-            font: 600 0.9rem Inter, system-ui, sans-serif;
-            color: var(--muted);
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 14px;
-            cursor: pointer;
-        }
-
-        .view-tabs label:hover { color: var(--text); }
-
-        /* Screenshot switcher, in CSS alone: QRZ shows this site in a frame that blocks scripts. */
-        .views > input { position: absolute; opacity: 0; pointer-events: none; }
-
-        .views > .shot { display: none; }
-
-        .views > input:nth-of-type(1):checked ~ .shot:nth-of-type(1),
-        .views > input:nth-of-type(2):checked ~ .shot:nth-of-type(2),
-        .views > input:nth-of-type(3):checked ~ .shot:nth-of-type(3),
-        .views > input:nth-of-type(4):checked ~ .shot:nth-of-type(4),
-        .views > input:nth-of-type(5):checked ~ .shot:nth-of-type(5),
-        .views > input:nth-of-type(6):checked ~ .shot:nth-of-type(6),
-        .views > input:nth-of-type(7):checked ~ .shot:nth-of-type(7) { display: block; }
-
-        .views > input:nth-of-type(1):checked ~ .view-tabs label:nth-of-type(1),
-        .views > input:nth-of-type(2):checked ~ .view-tabs label:nth-of-type(2),
-        .views > input:nth-of-type(3):checked ~ .view-tabs label:nth-of-type(3),
-        .views > input:nth-of-type(4):checked ~ .view-tabs label:nth-of-type(4),
-        .views > input:nth-of-type(5):checked ~ .view-tabs label:nth-of-type(5),
-        .views > input:nth-of-type(6):checked ~ .view-tabs label:nth-of-type(6),
-        .views > input:nth-of-type(7):checked ~ .view-tabs label:nth-of-type(7) {
-            color: #111;
-            background: var(--amber);
-            border-color: var(--amber);
-        }
-
-        .views > input:nth-of-type(1):focus-visible ~ .view-tabs label:nth-of-type(1),
-        .views > input:nth-of-type(2):focus-visible ~ .view-tabs label:nth-of-type(2),
-        .views > input:nth-of-type(3):focus-visible ~ .view-tabs label:nth-of-type(3),
-        .views > input:nth-of-type(4):focus-visible ~ .view-tabs label:nth-of-type(4),
-        .views > input:nth-of-type(5):focus-visible ~ .view-tabs label:nth-of-type(5),
-        .views > input:nth-of-type(6):focus-visible ~ .view-tabs label:nth-of-type(6),
-        .views > input:nth-of-type(7):focus-visible ~ .view-tabs label:nth-of-type(7) {
-            outline: 2px solid var(--amber);
-            outline-offset: 2px;
-        }
-
-        .shot {
-            display: block;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .also {
-            margin: 24px 0 0;
-        }
-
-        .also figcaption {
-            margin-top: 8px;
-        }
-
-        /* A picture beside the words, or the words above a wide picture. */
-        .block { margin: 40px 0; scroll-margin-top: 76px; }
-        .video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
-
-        .block h3 { margin: 0 0 8px; font-size: 1.35rem; }
-
-        .block p { color: var(--muted); margin: 0 0 12px; }
-
-        .block figure { margin: 0; }
-
-        .block .shot { width: fit-content; max-width: 100%; }
-
-        .feature {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px;
-            align-items: start;
-        }
-
-        .feature.narrow-pic { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-
-        .feature .views { margin: 0; }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin: 24px 0 32px;
-        }
-
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-        }
-
-        .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-
-        .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
-        .specs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .specs h4 {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin: 0 0 10px;
-        }
-
-        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .chip {
-            font-family: var(--mono);
-            font-size: 0.85rem;
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 4px 10px;
-        }
-
-        .note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; }
-
-        .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
-
-        .badges img { display: inline-block; }
-
-        /* ---------- About / footer ---------- */
-        section.about { padding: 64px 0; border-top: 1px solid var(--border); }
-
-        section.about p { max-width: 760px; color: var(--muted); }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-        @media (max-width: 600px) {
-            nav a { margin-left: 14px; font-size: 0.9rem; }
-            .hero { padding: 56px 0 40px; }
-        }
-
-        @media (max-width: 800px) {
-            .feature, .feature.narrow-pic { grid-template-columns: minmax(0, 1fr); }
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css?v=1">
 </head>
 
 <body>
 
     <header>
         <div class="wrap">
-            <a class="logo" href="#">MM5AGM</a>
+            <a class="logo" href="./">MM5AGM</a>
             <nav>
-                <a href="#both">In both</a>
+                <a href="features/">Features</a>
                 <a href="#ywc">Yaesu</a>
                 <a href="#iwc">Icom</a>
-                <a href="#acc">ACC scope</a>
+                <a href="acc/">ACC scope</a>
                 <a href="#about">About</a>
             </nav>
         </div>
@@ -347,1294 +45,183 @@
                 <h1>Run your transceiver from any browser</h1>
                 <p>
                     Yaesu Web Control and Icom Web Control put your radio on your PC, tablet or phone:
-                    a live spectrum, meters, CW reading and sending, RTTY decoding, a screen for RTTY
-                    contests, DX spots and more. Both are free and open source.
+                    a live spectrum, meters, CW reading and sending, RTTY decoding, DX spots, your logger
+                    and more. Both are free and open source, with no account and no cloud.
                 </p>
                 <div class="buttons">
-                    <a class="btn primary" href="#ywc">Yaesu Web Control</a>
-                    <a class="btn primary" href="#iwc">Icom Web Control</a>
-                    <a class="btn primary" href="#acc">Yaesu ACC Spectrum</a>
+                    <a class="btn primary" href="features/">See what they can do</a>
+                    <a class="btn" href="#ywc">Yaesu Web Control</a>
+                    <a class="btn" href="#iwc">Icom Web Control</a>
                 </div>
             </div>
         </section>
 
-        <!-- ---------- In both programs ---------- -->
+        <!-- ---------- The programs ---------- -->
+        <section class="product" id="programs">
+            <div class="wrap">
+                <div class="products">
+
+                    <div class="product-card" id="ywc">
+                        <div class="product-head">
+                            <h2>Yaesu Web Control</h2>
+                            <span class="tag">YWC</span>
+                        </div>
+                        <a class="shot" href="pictures/Radio_Both_SDRs.png?v=3" target="_blank" rel="noopener">
+                            <img src="pictures/Radio_Both_SDRs.png?v=3"
+                                alt="YWC Radio panel on an FTdx101MP, with an SDR spectrum and waterfall for Main on 20 m FT8 and Sub on 40 m FT8 one above the other">
+                        </a>
+                        <p>
+                            For Yaesu HF transceivers: the FTdx101MP and D, FTdx10, FT-710, FT-991A, FTDX3000,
+                            FTDX5000, FTDX1200, and the frequency, mode and meters of the FT-817, 818, 847, 857
+                            and 897. A spectrum for each receiver from an SDR or the radio's own scope, the
+                            radio's own screen in the browser, and remote audio.
+                        </p>
+                        <p class="note">Windows, macOS, Linux, Docker and Raspberry Pi.</p>
+                        <div class="badges">
+                            <img src="https://img.shields.io/github/v/release/mm5agm/Yaesu_Web_Control?style=flat-square&label=Latest"
+                                alt="Latest release">
+                            <img src="https://img.shields.io/github/downloads/mm5agm/Yaesu_Web_Control/total?style=flat-square&label=Downloads"
+                                alt="Downloads">
+                        </div>
+                        <div class="buttons">
+                            <a class="btn primary" href="https://github.com/mm5agm/Yaesu_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download</a>
+                            <a class="btn" href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/quick-start.html" target="_blank" rel="noopener">Quick start</a>
+                            <a class="btn" href="https://mm5agm.co.uk/Yaesu_Web_Control/" target="_blank" rel="noopener">Manual</a>
+                            <a class="btn" href="https://github.com/mm5agm/Yaesu_Web_Control/blob/main/RELEASE_HISTORY.md" target="_blank" rel="noopener">What's new</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card" id="iwc">
+                        <div class="product-head">
+                            <h2>Icom Web Control</h2>
+                            <span class="tag">IWC</span>
+                        </div>
+                        <a class="shot" href="pictures/IWC_Radio_Panel.png?v=3" target="_blank" rel="noopener">
+                            <img src="pictures/IWC_Radio_Panel.png?v=3"
+                                alt="IWC Radio panel on an IC-7300 MkII, with VFO A on 14.074 MHz showing FT8 signals on the CI-V scope and waterfall, VFO B on 40 m, the TUNE and TX keys and the main dial"
+                                loading="lazy">
+                        </a>
+                        <p>
+                            The companion to YWC for the IC-7300, IC-7300 MkII and IC-9700. The radio's own
+                            spectrum scope for both VFOs comes down the USB cable, so no SDR is needed, with
+                            meters, the receive DSP, the ATU and transmit audio settings from the browser.
+                        </p>
+                        <p class="note">Windows.</p>
+                        <div class="badges">
+                            <img src="https://img.shields.io/github/v/release/mm5agm/Icom_Web_Control?style=flat-square&label=Latest"
+                                alt="Latest release">
+                            <img src="https://img.shields.io/github/downloads/mm5agm/Icom_Web_Control/total?style=flat-square&label=Downloads"
+                                alt="Downloads">
+                        </div>
+                        <div class="buttons">
+                            <a class="btn primary" href="https://github.com/mm5agm/Icom_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download</a>
+                            <a class="btn" href="https://mm5agm.co.uk/Icom_Web_Control/getting-started/quick-start.html" target="_blank" rel="noopener">Quick start</a>
+                            <a class="btn" href="https://mm5agm.co.uk/Icom_Web_Control/" target="_blank" rel="noopener">Manual</a>
+                            <a class="btn" href="https://github.com/mm5agm/Icom_Web_Control/blob/main/RELEASE_HISTORY.md" target="_blank" rel="noopener">What's new</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card" id="acc">
+                        <div class="product-head">
+                            <h2>Yaesu ACC Spectrum</h2>
+                            <span class="tag">Experiment</span>
+                        </div>
+                        <a class="shot" href="pictures/ACC_Waterfall.png?v=1" target="_blank" rel="noopener">
+                            <img src="pictures/ACC_Waterfall.png?v=1"
+                                alt="Live from the FTdx101MP's ACC socket: Main on 14,074 kHz and Sub on 7,074 kHz, each a trace above a waterfall, with the FT8 signals on each band"
+                                loading="lazy">
+                        </a>
+                        <p>
+                            The FTdx101 and FTDX10 send their own scope data out of the ACC socket. A small
+                            ESP32-S3 board reads it, with no SDR, no IF tap and nothing inside the radio, and
+                            shows it on the PC, in YWC, or on any browser over Wi-Fi. Receive only.
+                        </p>
+                        <p class="note">You wire your radio at your own risk.</p>
+                        <div class="buttons">
+                            <a class="btn primary" href="acc/">Find out more</a>
+                            <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum" target="_blank" rel="noopener">On GitHub</a>
+                        </div>
+                    </div>
+
+                </div>
+                <p class="note">
+                    The YWC and IWC installers aren't code-signed, so Windows or your antivirus may warn about
+                    them. Here's what to do:
+                    <a href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/install.html#windows-security-warnings" target="_blank" rel="noopener">YWC</a> |
+                    <a href="https://mm5agm.co.uk/Icom_Web_Control/getting-started/install.html#windows-security-warnings" target="_blank" rel="noopener">IWC</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ---------- What you can do ---------- -->
         <section class="product" id="both">
             <div class="wrap">
                 <div class="product-head">
-                    <h2>In both programs</h2>
+                    <h2>What you can do with them</h2>
                 </div>
                 <p class="lead">
-                    Everything in this section is in Yaesu Web Control and Icom Web Control alike. Each has
-                    four views of the radio: the Classic page, the dockable Experimental UI, the Radio panel,
-                    which is laid out like the front of a radio with working keys, knobs and main dial,
-                    and RTTY Contest, a screen just for RTTY contesting.
+                    Most of it is in both programs. The <a href="features/">Features page</a> has every
+                    feature, with a picture, and says which program has it.
                 </p>
-
-                <div class="block feature">
-                    <div class="views">
-                        <input type="radio" name="views-classic" id="views-classic-1" checked>
-                        <input type="radio" name="views-classic" id="views-classic-2">
-                        <div class="view-tabs">
-                            <label for="views-classic-1">Yaesu</label>
-                            <label for="views-classic-2">Icom</label>
-                        </div>
-                        <a class="shot" href="pictures/YWC_Classic.png?v=3" target="_blank" rel="noopener">
-                            <img src="pictures/YWC_Classic.png?v=3"
-                                alt="YWC Classic page with meters, the radio's screen over HDMI with its scope controls and each receiver's audio scope from the ACC board, a spectrum and waterfall for each receiver with the FT8 signals, and a card for each VFO"
-                                loading="lazy">
-                        </a>
-                        <a class="shot" href="pictures/IWC_Classic.png?v=2" target="_blank" rel="noopener">
-                            <img src="pictures/IWC_Classic.png?v=2"
-                                alt="IWC Classic page with meters, a spectrum for VFO A and VFO B side by side, and a large card for each VFO"
-                                loading="lazy">
-                        </a>
+                <div class="highlights">
+                    <div class="card">
+                        <h3><a href="features/#remote">Operate from anywhere in the house</a></h3>
+                        <p>A tablet in the living room, a laptop in the garden, a second monitor in the shack.
+                            Every page works in any browser, and the transmitter drops back to receive if the
+                            page or the network goes.</p>
                     </div>
-                    <div>
-                        <h3>Classic: written for partially sighted operators</h3>
-                        <p>
-                            I wrote this because I can't see the FTdx101MP's controls without a magnifying
-                            glass, and many of the IC-7300's controls are tucked away on touchscreen menu
-                            pages. The Classic page was written specifically with partially sighted
-                            operators in mind, so that they can operate the radio using a screen reader
-                            and voice control.
-                        </p>
-                        <p>
-                            It works with NVDA and Windows Narrator, and you can say the band, mode or
-                            frequency you want. The program can speak band, mode and TX changes, DX alerts
-                            and TX timeout warnings, so you know what the radio is doing without looking
-                            at the screen. It works with Windows High Contrast, and you can rename the
-                            labels in any language. The Radio panel and the RTTY Contest page work with
-                            a screen reader too.
-                        </p>
-                        <p>
-                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/screen-readers.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/screen-readers.html" target="_blank" rel="noopener">IWC</a>
-                        </p>
+                    <div class="card">
+                        <h3><a href="features/#band">See the band</a></h3>
+                        <p>A live spectrum and waterfall, from an SDR, the radio's own scope or its own screen.
+                            DX spots on it, and click a signal to tune to it.</p>
+                    </div>
+                    <div class="card">
+                        <h3><a href="features/#loggers">Keep your logger</a></h3>
+                        <p>WSJT-X, N1MM Logger+, Log4OM, HRD Logbook, N3FJP, DXLab, JTAlert and GridTracker share
+                            the radio, with no virtual COM ports or splitters.</p>
+                    </div>
+                    <div class="card">
+                        <h3><a href="features/#cw">Read and send CW</a></h3>
+                        <p>The CW Reader prints Morse as text, CW Send keys what you type, and you can send
+                            with your own paddle from another room.</p>
+                    </div>
+                    <div class="card">
+                        <h3><a href="features/#accessibility">Operate without seeing the radio</a></h3>
+                        <p>Written for partially sighted operators: screen readers, voice control, spoken
+                            announcements, and big tiles for switch and eye-gaze users.</p>
+                    </div>
+                    <div class="card">
+                        <h3><a href="features/#safety">Stay safe on air</a></h3>
+                        <p>Transmit turns itself off, a TX timeout warning, and high SWR and ALC alerts
+                            whatever program keyed the radio.</p>
                     </div>
                 </div>
-
-                <div class="block">
-                    <h3>CW Reader</h3>
-                    <p>
-                        The CW Reader prints the Morse in the radio's receive audio as text, with no extra
-                        hardware and nothing transmitted. Reader Mode sets the radio up for copy and puts
-                        your settings back when you stop. The status line says what it is hearing, and
-                        when it isn't sure it says so rather than guessing. Each session is saved as a
-                        transcript, and contacts go to an ADIF file.
-                        Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/cw-reader.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/cw-reader.html" target="_blank" rel="noopener">IWC</a>
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/CW_Reader.png" target="_blank" rel="noopener">
-                            <img src="pictures/CW_Reader.png"
-                                alt="The CW Reader window with decoded Morse coloured to mark callsigns, reports and QSO words, a status line, and two tuning aids at the side"
-                                loading="lazy">
-                        </a>
-                    </figure>
-                </div>
-
-                <div class="block feature">
-                    <figure>
-                        <a class="shot" href="pictures/CW_Send.png" target="_blank" rel="noopener">
-                            <img src="pictures/CW_Send.png"
-                                alt="The CW Send window part way through a long line, with the character being keyed highlighted and a tag showing part 2 of 3"
-                                loading="lazy">
-                        </a>
-                    </figure>
-                    <div>
-                        <h3>CW Send: type it and the radio sends it</h3>
-                        <p>
-                            Type a line and press Enter, and the radio keys it. You need only the cable
-                            that already goes to the radio. The character being keyed is highlighted as it
-                            goes, you can type ahead, and Stop or Escape cuts it short. With break-in off,
-                            it goes to the sidetone and nothing is transmitted.
-                        </p>
-                        <p>
-                            On the IC-7300 it hasn't yet been used on air by a CW operator, so feedback
-                            is especially welcome.
-                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/cw-send.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/cw-send.html" target="_blank" rel="noopener">IWC</a>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="block feature" id="paddle">
-                    <div>
-                        <h3>CW Paddle: send with your own paddle</h3>
-                        <p>
-                            For when the radio is somewhere else: a remote station, the shack at the
-                            bottom of the garden, or a laptop in another room. At the radio, plug the
-                            paddle into its KEY jack as usual. The paddle goes into a small USB adapter
-                            that shows up as a MIDI device, plugged into the computer your browser runs
-                            on. The keyer and sidetone run in the browser, so what you hear never waits
-                            on the network, and it starts in dry run so you can practise without
-                            transmitting.
-                        </p>
-                        <p>
-                            The adapter can be a paddle-to-MIDI converter such as the HaliKey MIDI, or an
-                            ESP32-S3 board that you program from the page with one button. The ESP32 is
-                            only three wires: dit to GPIO4, dah to GPIO5 and the paddle's common to GND,
-                            with no resistors.
-                        </p>
-                        <p>
-                            It has to be a board whose native USB port is on a socket. I use an
-                            ESP32-S3-DevKitC-1, which has two USB sockets: the adapter uses the one marked
-                            USB, not the one marked COM or UART. The original ESP32 and the ESP32-C3 won't
-                            work. The page needs Chrome or Edge.
-                        </p>
-                        <p>
-                            New and still being tested. It has been tested on a Yaesu but has not yet
-                            keyed an IC-7300, so please tell me how it goes.
-                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/cw-paddle.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/cw-paddle.html" target="_blank" rel="noopener">IWC</a>
-                        </p>
-                    </div>
-                    <figure>
-                        <a class="shot" href="pictures/ESP32_Paddle_Adapter.jpg" target="_blank" rel="noopener">
-                            <img src="pictures/ESP32_Paddle_Adapter.jpg"
-                                alt="An ESP32-S3 board with two USB-C sockets, plugged into a green screw-terminal expansion board, with wires in the terminals and two USB cables connected"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">An ESP32-S3-DevKitC-1 on a screw-terminal expansion board, so no soldering is needed.</figcaption>
-                    </figure>
-                </div>
-
-
-                <div class="block feature narrow-pic">
-                    <div class="views">
-                        <input type="radio" name="views-tuner" id="views-tuner-1" checked>
-                        <input type="radio" name="views-tuner" id="views-tuner-2">
-                        <div class="view-tabs">
-                            <label for="views-tuner-1">Yaesu</label>
-                            <label for="views-tuner-2">Icom, on DDK9</label>
-                        </div>
-                        <a class="shot" href="pictures/RTTY_Tuner_YWC.png" target="_blank" rel="noopener">
-                            <img src="pictures/RTTY_Tuner_YWC.png"
-                                alt="The RTTY Tuner window with Mark 2125 and Shift 170, showing a green crossed-ellipse pattern on the tuning scope"
-                                loading="lazy">
-                        </a>
-                        <a class="shot" href="pictures/RTTY_Tuner_IWC.png" target="_blank" rel="noopener">
-                            <img src="pictures/RTTY_Tuner_IWC.png"
-                                alt="The IWC RTTY Tuner window on the German weather station DDK9 after Auto: mark 2567 Hz, shift 450 Hz, 50 baud, reversed, with a sharp cross on the tuning scope"
-                                loading="lazy">
-                        </a>
-                    </div>
-                    <div>
-                        <h3>RTTY tuner and RTTY Contest</h3>
-                        <p>
-                            The RTTY tuner draws the crossed-ellipse tuning scope and decodes the text, and
-                            Auto sets the tones up from the signal. The Icom picture is the German weather
-                            station DDK9 on 10.1008 MHz, where Auto measured a 450 Hz shift, 50 baud and
-                            reversed tones.
-                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/rtty.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/rtty.html" target="_blank" rel="noopener">IWC</a>
-                        </p>
-                        <p>
-                            RTTY Contest is a screen with only what a contest RTTY operator uses: the
-                            frequency, band keys that land on each band's RTTY spot, the spectrum over the
-                            waterfall, and the tuner docked at the side with its decoded text. There is a
-                            tuning dial, your memories, and DX spots. Every part can go to a window of its
-                            own, and named layouts put every window back on its own monitor. Bruce VK2RT
-                            asked for it and tested it. It is still being tested.
-                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/rtty-contest.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/rtty-contest.html#rtty-contest" target="_blank" rel="noopener">IWC</a>
-                        </p>
-                        <p>
-                            RTTY is receive only: transmit from your logger, or from MMTTY.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="block">
-                    <figure>
-                        <a class="shot" href="pictures/RTTY_Contest_DDK9.png" target="_blank" rel="noopener">
-                            <img src="pictures/RTTY_Contest_DDK9.png"
-                                alt="The RTTY Contest screen in YWC on the German weather station DDK9: the spectrum over the waterfall with the two tones, the RTTY Tuner showing a sharp cross at Mark 2448, Shift 450, 50 baud, reversed, and decoded text with the station's callsign and frequencies followed by a gale warning for the German Bight"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">The RTTY Contest screen in YWC on DDK9. The decoded text is the station giving its callsign and frequencies, then a gale warning for the German Bight.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <figure>
-                        <a class="shot" href="pictures/RTTY_Decode.png" target="_blank" rel="noopener">
-                            <img src="pictures/RTTY_Decode.png"
-                                alt="The RTTY window decoding contest exchanges such as G4ZWX TU IU2VBP CQ, with Mark 2131, Shift 170, 45.45 baud and a clean cross on the tuning scope"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Real copy off the air on my FTdx101MP in RTTY-L, through a 400 Hz IF filter. The odd wrong letter is ordinary RTTY in a crowded band.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>High SWR and high ALC alerts</h3>
-                    <p>
-                        If the SWR goes over your limit while the radio is transmitting, a large red box
-                        appears at the top of every page, with the reading in big numbers. It pulses while
-                        the reading is too high, and stays afterwards with the peak and the time until you
-                        dismiss it, so you still see it if you were looking at your logger. High ALC gets
-                        the same box in the data modes, where too much audio from the PC makes a wide signal.
-                        It works whichever program keys the radio, N1MM or WSJT-X included, and you set the
-                        limits in Settings. It only reads the meters. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>, and in IWC from the
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre22" target="_blank" rel="noopener">v1.7.0-pre22</a>
-                        pre-release.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/TX_Alert.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/TX_Alert.png?v=1"
-                                alt="Two red alert boxes at the top of the YWC Radio panel: High SWR on the last transmission, 3.4 : 1, with the time of the peak and a Dismiss button, and a brighter pulsing box, HIGH ALC 78% over the 50% limit in DATA-U, telling you to turn the audio down from the PC"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Made with test readings, without transmitting. Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/settings.html#transmit-alerts-high-swr-high-alc" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/settings.html#transmit-alerts-high-swr-high-alc" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>PC load on the Diagnostics page</h3>
-                    <p>
-                        If a page freezes or goes slow, the Diagnostics page now shows why. A panel shows how
-                        busy the whole PC is, the program's own share, and how long its work waits for a turn
-                        to run, every 2 seconds. Underneath is a list of every freeze, busy spell and sleep since
-                        the program started. Click Copy to clipboard and paste it into your GitHub issue or
-                        discussion, so there's no need to find the log file. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>, and in IWC from the
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre24" target="_blank" rel="noopener">v1.7.0-pre24</a>
-                        pre-release.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/PC_Load.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/PC_Load.png?v=1"
-                                alt="The PC and YWC load panel on the YWC Diagnostics page: PC 6%, YWC 0%, wait 0 ms, a Copy to clipboard button, 16 processors and 0 jobs waiting, and a dark box saying no freezes, busy spells or sleeps since YWC started"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/send-a-log.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/diagnostics.html" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>Radio menu file: the front panel too</h3>
-                    <p>
-                        Save radio menu to file (Settings) now saves the front panel as well as the radio's
-                        menu: RF GAIN, AGC, preamp, ATT, NB, NR, the notches, MIC GAIN, compressor, power,
-                        monitor, VOX and the rest. Everything except the volume and the frequency. Settings
-                        the radio keeps per band are saved for the band you're on, and those it keeps per
-                        mode are saved for each mode. When you load a file, settings that change how the
-                        radio transmits are marked TX and start unticked, and a setting saved for another
-                        band is skipped with a note. When the program starts, it asks you to save if a
-                        front panel setting has changed since your last file. For the FTdx101MP, FTdx101D, FTDX10, FT-710 and FT-991A
-                        in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>, and for the IC-7300MK2 in IWC from the
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre30" target="_blank" rel="noopener">v1.7.0-pre30</a>
-                        pre-release. The IC-7300, IC-7100 and IC-9700 get the front panel save in IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre15" target="_blank" rel="noopener">v1.7.1-pre15</a>
-                        (front panel only, not the menu yet). It hasn't been tried on those radios, so testers are urgently needed.
-                    </p>
-                    <p>
-                        The reminder spells each setting out in words, so it says <em>Squelch changed from 47% to
-                        31%</em> rather than SQL, and <em>Automatic gain control</em>, <em>Mic gain</em> or
-                        <em>Noise blanker</em> rather than AGC, MIC GAIN or NB. Only RF and VOX stay as letters. The
-                        file keeps the radio's own names, so older files still load. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre4" target="_blank" rel="noopener">v2.5.7-pre4</a> and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre3" target="_blank" rel="noopener">v1.7.1-pre3</a>.
-                    </p>
-                    <p>
-                        <strong>FTDX10, FT-710 and FT-991A testers urgently needed.</strong> These versions were
-                        built from Yaesu's manuals and haven't been tried on a real radio yet. If you have one of
-                        these radios, please save a file, check the values against your radio's menu, and tell us how it
-                        went in
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Radio_Menu_Front_Panel.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Radio_Menu_Front_Panel.png?v=1"
-                                alt="Loading a radio menu file in YWC: 4 to change, 386 already the same. RF GAIN 247 to 200, NB (20m) OFF to ON and AGC (USB, 20m) FAST to MID are ticked; MIC GAIN (USB) 50 to 40 is marked TX and unticked; ATT (40m) is skipped because the radio is on 20m"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Made with an example file; nothing was sent to the radio. Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/back-up-radio.html#radio-menu" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/back-up-radio.html#radio-menu" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="grid">
-                    <div class="card">
-                        <h3>DX spots and watch list</h3>
-                        <p>DX cluster spots on the spectrum, and a popup and beep when a callsign or
-                            prefix you're watching appears. Watched stations are drawn in red.
-                            Clusters that ask for a password after your callsign can have one, kept out of
-                            backups and logs, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6-pre36" target="_blank" rel="noopener">v2.5.6-pre36</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre17" target="_blank" rel="noopener">v1.7.1-pre17</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Voice control</h3>
-                        <p>Change band, mode and frequency by speaking. Recognition runs locally on your
-                            PC, with no cloud service. Windows only. Both have a
-                            <a href="#voice-setup">Voice Setup page</a> to test each word.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Pop-out windows</h3>
-                        <p>Move the spectrum, tuner and other panels to windows of their own on
-                            another monitor.</p>
-                    </div>
-                    <div class="card">
-                        <h3>TX timeout warning</h3>
-                        <p>A red banner and tone if you've been transmitting too long, to catch an open
-                            mic or a stuck PTT.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Memories</h3>
-                        <p>Memory banks with ADIF import.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Radio power</h3>
-                        <p>Switches the radio on when the program starts, and can switch it off when
-                            it closes.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Web page password</h3>
-                        <p>An optional password for the web pages, in Settings, Network. It is off until you set one.
-                            Each phone, tablet or other PC signs in once and stays signed in; the PC running the
-                            program never asks. In YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre26" target="_blank" rel="noopener">v2.5.7-pre26</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre16" target="_blank" rel="noopener">v1.7.1-pre16</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Transmit turns itself off</h3>
-                        <p>Your safety comes first. If the page that keyed the radio closes, the browser crashes or the
-                            network drops, the program drops back to receive within about 10 seconds, and nothing it
-                            keys stays on past 10 minutes. WSJT-X packets are only taken from this PC, and only this PC
-                            can change the programs it starts. Each manual now opens with a "Your safety comes first"
-                            box. In YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre27" target="_blank" rel="noopener">v2.5.7-pre27</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre18" target="_blank" rel="noopener">v1.7.1-pre18</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>TX key on the Radio page</h3>
-                        <p>The Radio page now has a TX key: press it to transmit, press again to go back to receive. It
-                            glows red while the radio transmits. In CW (Yaesu), AM or FM it sends a steady carrier for
-                            tuning an amplifier or external tuner into a dummy load. Like every other way of keying, the
-                            radio drops back to receive if the page closes, and after 10 minutes. Tested on a dummy load
-                            with the FTdx101MP and the IC-7300MK2. In YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre28" target="_blank" rel="noopener">v2.5.7-pre28</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre19" target="_blank" rel="noopener">v1.7.1-pre19</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Screen readers on the Radio panel and RTTY Contest page</h3>
-                        <p>The Radio panel and the RTTY Contest page now work with NVDA, JAWS or Narrator, as the Classic
-                            page does. Each VFO is read as one item ("MAIN, 14.075 megahertz, upper sideband"), the dial
-                            and knobs turn from the keyboard, and the screen reader tells you when the frequency, mode,
-                            receiver, split or transmit changes. In YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre29" target="_blank" rel="noopener">v2.5.7-pre29</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre20" target="_blank" rel="noopener">v1.7.1-pre20</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Works with your logger</h3>
-                        <p>Integrates with WSJT-X, Log4OM, JTAlert and GridTracker, with a built-in rigctld
-                            bridge so they can share the radio. Log4OM's CAT connection through the bridge now goes
-                            green and stays green, in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>, and in IWC from the
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre20" target="_blank" rel="noopener">v1.7.0-pre20</a>
-                            pre-release. Click a spot, on the DX Spots list, a spectrum or waterfall, or in the CW
-                            Reader, and its call goes into Log4OM's callsign box, with the frequency and mode
-                            following, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre8" target="_blank" rel="noopener">v2.5.7-pre8</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre6" target="_blank" rel="noopener">v1.7.1-pre6</a>.
-                            Ham Radio Deluxe Logbook can follow and tune the radio too: YWC and IWC answer in place of HRD
-                            Rig Control, so Rig Control isn't needed, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre14" target="_blank" rel="noopener">v2.5.7-pre14</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre21" target="_blank" rel="noopener">v1.7.1-pre21</a>
-                            (for testing). N3FJP's Amateur Contact Log gets the frequency and mode through its TCP
-                            API, and a spot clicked in it tunes the radio, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre15" target="_blank" rel="noopener">v2.5.7-pre15</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre21" target="_blank" rel="noopener">v1.7.1-pre21</a>
-                            (for testing). WSJT-X built on Hamlib 4.7 no longer stalls for 20 seconds on each mode
-                            change, and sees the data modes, thanks to krisfail's rigctld fix, in IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre12" target="_blank" rel="noopener">v1.7.1-pre12</a>
-                            and YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre17" target="_blank" rel="noopener">v2.5.7-pre17</a>.
-                            Chase CW and SSB with WSJT-X still open: tuning away no longer jumps back, and WSJT-X no
-                            longer turns the radio to a data mode behind you, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre18" target="_blank" rel="noopener">v2.5.7-pre18</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre13" target="_blank" rel="noopener">v1.7.1-pre13</a>.
-                            N3FJP's Amateur Contact Log also gets every QSO you log in WSJT-X, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre18" target="_blank" rel="noopener">v2.5.7-pre18</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre21" target="_blank" rel="noopener">v1.7.1-pre21</a>.
-                            DXLab's DXKeeper can log your WSJT-X QSOs too, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre19" target="_blank" rel="noopener">v2.5.7-pre19</a>.
-                            The rigctld bridge now listens to this PC only; if WSJT-X or your logger runs on another
-                            PC, tick Allow WSJT-X and loggers on another PC in Settings, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre26" target="_blank" rel="noopener">v2.5.7-pre26</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre16" target="_blank" rel="noopener">v1.7.1-pre16</a>.
-                            N3FJP's Amateur Contact Log now shows the band, mode and frequency even with its own rig
-                            interface off, as it is beside YWC or IWC, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre31" target="_blank" rel="noopener">v2.5.7-pre31</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre22" target="_blank" rel="noopener">v1.7.1-pre22</a>
-                            (for testing). YWC and IWC can show a button to open N1MM Logger+, DXLab, HRD Logbook or
-                            N3FJP, at the top of Home and on the Radio page, green while the logger is running, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre31" target="_blank" rel="noopener">v2.5.7-pre31</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre23" target="_blank" rel="noopener">v1.7.1-pre23</a>
-                            (for testing). DXLab's DXKeeper and SpotCollector follow the radio: YWC and IWC stand in
-                            for DXLab Commander, so Commander isn't needed, DXKeeper's Capture window fills in the
-                            frequency and mode, and a spot clicked in SpotCollector tunes the radio. A spot clicked in
-                            YWC or IWC goes into DXKeeper's Capture window with its frequency and mode, and its call
-                            into N3FJP's Call box, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre32" target="_blank" rel="noopener">v2.5.7-pre32</a>
-                            and IWC
-                            <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre23" target="_blank" rel="noopener">v1.7.1-pre23</a>
-                            (for testing).</p>
-                    </div>
+                <div class="buttons" style="justify-content:flex-start;margin-top:24px">
+                    <a class="btn primary" href="features/">Every feature</a>
+                    <a class="btn" href="features/#chart">The chart: YWC and IWC side by side</a>
                 </div>
             </div>
         </section>
 
-        <!-- ---------- Yaesu Web Control ---------- -->
-        <section class="product" id="ywc">
+        <!-- ---------- Video ---------- -->
+        <section class="product" id="video-spots">
             <div class="wrap">
                 <div class="product-head">
-                    <h2>Yaesu Web Control</h2>
-                    <span class="tag">YWC</span>
+                    <h2>See it working</h2>
                 </div>
                 <p class="lead">
-                    Browser-based control for Yaesu HF transceivers. As well as everything
-                    <a href="#both">in both programs</a>, YWC has a spectrum for each receiver, from an
-                    SDR or, on an FTdx101 or FTdx10, <a href="#acc">the radio's own scope</a>, the
-                    radio's own screen in the browser, and audio to and from the browser. As well as the
-                    Windows installer, there are macOS, Linux and Docker versions of YWC, which also run
-                    on a Raspberry Pi.
+                    Two minutes on DX cluster spots and the Spot Map, the first of a series. Press CC for
+                    subtitles, or watch it on
+                    <a href="https://www.youtube.com/watch?v=GFngJOgFWR8" target="_blank" rel="noopener">YouTube</a>,
+                    where the
+                    <a href="https://www.youtube.com/playlist?list=PLGSVlQ6ghcwk" target="_blank" rel="noopener">YWC and IWC playlist</a>
+                    will collect the rest.
                 </p>
-                <div class="badges">
-                    <img src="https://img.shields.io/github/v/release/mm5agm/Yaesu_Web_Control?style=flat-square&label=Latest"
-                        alt="Latest release">
-                    <img src="https://img.shields.io/github/downloads/mm5agm/Yaesu_Web_Control/total?style=flat-square&label=Downloads"
-                        alt="Downloads">
-                    <img src="https://img.shields.io/badge/Licence-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
-                </div>
-
-                <div class="views">
-                    <input type="radio" name="views-ywc" id="views-ywc-1" checked>
-                    <input type="radio" name="views-ywc" id="views-ywc-2">
-                    <input type="radio" name="views-ywc" id="views-ywc-3">
-                    <input type="radio" name="views-ywc" id="views-ywc-4">
-                    <input type="radio" name="views-ywc" id="views-ywc-5">
-                    <input type="radio" name="views-ywc" id="views-ywc-6">
-                    <input type="radio" name="views-ywc" id="views-ywc-7">
-                    <div class="view-tabs">
-                        <label for="views-ywc-1">Radio panel</label>
-                        <label for="views-ywc-2">Radio panel · Night</label>
-                        <label for="views-ywc-3">Radio panel · Silver</label>
-                        <label for="views-ywc-4">Classic</label>
-                        <label for="views-ywc-5">Experimental</label>
-                        <label for="views-ywc-6">Audio waterfall</label>
-                        <label for="views-ywc-7">Log4OM</label>
-                    </div>
-                    <a class="shot" href="pictures/Radio_Both_SDRs.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/Radio_Both_SDRs.png?v=3"
-                            alt="YWC Radio panel on an FTdx101MP, with an SDR spectrum and waterfall for Main on 20 m FT8 and Sub on 40 m FT8 one above the other">
-                    </a>
-                    <a class="shot" href="pictures/Radio_Night_Console.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/Radio_Night_Console.png?v=3"
-                            alt="YWC Radio panel in the Night (red) theme, showing the radio's own TFT screen with Main on 20 m FT8 and Sub on 40 m FT8"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/Radio_Silver_Classic.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/Radio_Silver_Classic.png?v=3"
-                            alt="YWC Radio panel in the Silver classic theme, with SDR spectrums for Main on 20 m FT8 and Sub on 40 m FT8 one above the other"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/YWC_Classic.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/YWC_Classic.png?v=3"
-                            alt="YWC Classic page with meters, the radio's screen over HDMI with its scope controls and each receiver's audio scope from the ACC board, a spectrum and waterfall for each receiver with the FT8 signals, and a card for each VFO"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/YWC_Experimental.png?v=2" target="_blank" rel="noopener">
-                        <img src="pictures/YWC_Experimental.png?v=2"
-                            alt="YWC Experimental UI: a dark workspace of dockable panels for meters, levels, VFO actions, buttons, remote audio, an SDR spectrum for each receiver and both VFOs"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/YWC_Audio_Waterfall.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/YWC_Audio_Waterfall.png?v=1"
-                            alt="YWC Audio Waterfall window on 20 m FT8: the radio's USB audio from 0 to 4 kHz, a spectrum above a waterfall where each FT8 station is a vertical stripe, with marks above the waterfall that guess the mode, FT8 or CW, and a line for each guess under it"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/YWC_Log4OM_CAT.png?v=2" target="_blank" rel="noopener">
-                        <img src="pictures/YWC_Log4OM_CAT.png?v=2"
-                            alt="Log4OM 2 connected to YWC through its rigctld bridge: CAT is lit green in the bottom bar, and the frequency displays show 14.074 MHz and 10.100 MHz from the radio"
-                            loading="lazy">
-                    </a>
-                </div>
-
-                <figure class="also">
-                    <a class="shot" href="pictures/Radio_Dark_Console.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/Radio_Dark_Console.png?v=3"
-                            alt="YWC Radio panel on an FTdx101MP, with the radio's own TFT screen, captured from its DVI socket, in place of the spectrum"
-                            loading="lazy">
-                    </a>
-                    <figcaption class="note">The same Radio panel showing the radio's own TFT screen in place of the SDR spectrum.</figcaption>
-                </figure>
-
-                <div class="grid">
-                    <div class="card">
-                        <h3>SDR spectrum and waterfall</h3>
-                        <p>Live panadapter and waterfall from an SDRplay or other SDR, 25 frames a second
-                            at every span from 1 kHz to 1 MHz. Show Main, Sub, or both receivers at once.
-                            On an FTdx101 the radio's own scope can feed them instead, from
-                            <a href="#acc">a small board on its ACC socket</a>, with Refine to settle the
-                            noise floor. New in v2.5.5. The board's audio scope, each receiver's
-                            AF-FFT above an audio waterfall, is in v2.5.6.
-                            So is the FTdx10's scope, Main only as it has one receiver. Its audio scope shows
-                            the attenuators and timebase, as the FTdx101's does. v2.5.6 also makes the FTdx10's scope controls quicker and remembers its AF-FFT and
-                            oscilloscope settings between runs.</p>
-                    </div>
-                    <div class="card">
-                        <h3>The radio's screen in your browser</h3>
-                        <p>The radio's own TFT screen, captured from its DVI socket, and it's clickable.
-                            Click a signal on the scope or waterfall and the radio tunes straight to it.
-                            Tested on the FTdx101MP/D and FTdx10. The FT-710 also has a DVI output, but
-                            this hasn't been tested.
-                            Choose your HDMI capture dongle once, in Settings or the Setup Wizard, and the
-                            picture starts by itself. It's on the Classic, Experimental and Radio pages, and
-                            each can pop it out into a window of its own, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre21" target="_blank" rel="noopener">v2.5.7-pre21</a>.
-                            On the Radio page, popping it out puts the SDR spectrum back on the board, so you can
-                            watch the SDRs and the radio's screen side by side, in YWC
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Remote audio</h3>
-                        <p>The radio's receive audio in the browser's speakers, and the browser's
-                            microphone into the radio. For your own network or a VPN.</p>
-                    </div>
-                    <div class="card">
-                        <h3>The audio waterfall</h3>
-                        <p>AUDIO beside SCOPE on the Radio panel opens a waterfall of the radio's USB audio,
-                            0 to 4 kHz, with no extra hardware. Check whether a signal is really wide, and see
-                            a guess at each signal's mode: FT8, CW and so on. In v2.5.6.</p>
-                    </div>
-                </div>
-
                 <div class="block">
-                    <h3 id="ywc-manual">A new user manual, online and offline</h3>
-                    <p>
-                        The YWC manual is now a website of its own, in four parts: Getting started, How-to,
-                        Reference and Explanation. Press / or S to search it. The same manual comes with YWC, so
-                        it works with no internet: YWC's help links open it from your own PC. Online it's at
-                        <a href="https://mm5agm.co.uk/Yaesu_Web_Control/" target="_blank" rel="noopener">mm5agm.co.uk/Yaesu_Web_Control</a>,
-                        and old links to the manual still work. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre24" target="_blank" rel="noopener">v2.5.7-pre24</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="https://mm5agm.co.uk/Yaesu_Web_Control/" target="_blank" rel="noopener">
-                            <img src="pictures/YWC_Manual.png?v=1"
-                                alt="The home page of the YWC user manual, with tabs for Home, Getting started, How-to, Reference and Explanation, a search box, and a picture of the Radio panel"
-                                loading="lazy">
-                        </a>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>N1MM Logger+ shares the radio</h3>
-                    <p>
-                        N1MM connects to YWC over a TCP CAT port as if YWC were the radio, so there's no virtual
-                        COM port pair or port splitter. Turn it on in Settings, N1MM Logger+, then in N1MM's
-                        Configure Ports set the port to TCP and the address to 127.0.0.1:4535. N1MM can then do
-                        everything it could with the radio on its own COM port, and if N1MM's connection drops
-                        while it has the radio keyed, YWC sends receive. N1MM can run on another PC too. It's
-                        new and still being tested, in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>. It isn't offered for the FT-847, FT-817, FT-818, FT-857 and FT-897.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/N1MM_CAT_Port.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/N1MM_CAT_Port.png?v=1"
-                                alt="The N1MM Logger+ section of YWC's Settings page: how to set up N1MM's Configure Ports, a switch to turn on the CAT port for N1MM, the port number 4535, and a switch to allow N1MM on another PC"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/n1mm.html" target="_blank" rel="noopener">N1MM Logger+</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>CW panels on any monitor</h3>
-                    <p>
-                        The CW window on the Radio page keeps its four panels side by side: keyer, memories,
-                        reader and send. Each one has a &#8689; key that tears it off into a browser window of its
-                        own, so the reader can sit on one monitor and the memories on another. The whole CW
-                        window can pop out too, and it keeps a &#8689; on each panel. REATTACH, or closing a window
-                        with &times;, puts the panel back where it came from. Thanks to Rick W2JAZ for the idea.
-                        In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    </p>
-                    <p>
-                        The mode opens the window too. Change to CW or CW-R and the CW window opens; change to
-                        RTTY or RTTY-R and the RTTY window opens. Change to any other mode and the window closes,
-                        so pressing USB while the RTTY window is open closes it and changes the mode. It follows
-                        the radio, so the mode keys, the radio's own controls and voice control all do it.
-                        Torn-off panels stay where they are. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre4" target="_blank" rel="noopener">v2.5.7-pre4</a> and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre3" target="_blank" rel="noopener">v1.7.1-pre3</a>.
-                    </p>
-                    <p>
-                        One press closes the lot. The CW key, and every other key under the meter, stays lit while
-                        anything it opened is on the screen, torn-off panels included. Press the lit key and they all
-                        close together; press it again and they come back as you left them. A panel out in a browser
-                        window of its own stays open. Thanks to Rick W2JAZ for this one too. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre13" target="_blank" rel="noopener">v2.5.7-pre13</a> and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre11" target="_blank" rel="noopener">v1.7.1-pre11</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/CW_Tear_Off.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/CW_Tear_Off.png?v=1"
-                                alt="The CW window popped out of the Radio page, with its Keyer, Memories, Reader and Send panels side by side, each with its own tear-off key in the top right corner, and REATTACH and close keys in the title bar"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/radio-panel.html" target="_blank" rel="noopener">Radio panel</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>FT8 with big tiles</h3>
-                    <p>
-                        The FT8 Tiles page puts WSJT-X or WSJT-Z on a grid of large keys, made for a switch,
-                        an eye-gaze screen or a touch tablet. Each station to call is one tile, marked when it is
-                        calling you, calling CQ or just finished. A status line says what goes out next period,
-                        a green banner shows the last QSO once it is logged, and Sort orders the tiles as heard,
-                        by strength, newest first or by callsign. Main page takes you back to the Radio page.
-                        Built for Mike 2E0UMF. Turn it on in Settings. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/FT8_Tiles.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/FT8_Tiles.png?v=1"
-                                alt="The FT8 Tiles page: frequency and band at the top, a status line saying what transmits next, a green Logged banner, nine large station tiles with grid and signal report, and keys for Stop transmit, Auto Call, Change band, Sort and Main page"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/ft8-tiles.html" target="_blank" rel="noopener">FT8 Tiles</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>Call CQ from the tiles</h3>
-                    <p>
-                        A Call CQ tile on the FT8 Tiles page turns on WSJT-X or WSJT-Z's Auto CQ at the start
-                        of the next period, so the first CQ goes out in full. While CQ goes out the tile turns
-                        orange and says Calling CQ, and the status line shows the message being sent.
-                        Stop transmit stops at once and turns Auto CQ and Auto Call off. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    </p>
-                    <p>
-                        In <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>,
-                        Call CQ stops by itself after 6 CQs in a row that nobody answered (you can change the number),
-                        so it never calls all night. An answer starts the count again, so a QSO is never cut off.
-                        The status line also shows your ALC and SWR while you transmit, and for 10 minutes after,
-                        in red with advice if the ALC is too high. Both asked for by Mike 2E0UMF.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/FT8_Tiles_Call_CQ.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/FT8_Tiles_Call_CQ.png?v=1"
-                                alt="The FT8 Tiles page while calling CQ: a pink status line saying Transmitting, calling CQ, an orange Calling CQ tile in the right-hand column, a red Stop transmit tile above it, and a red Close YWC button at the top right"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/ft8-tiles.html" target="_blank" rel="noopener">FT8 Tiles</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block" id="video-spots">
-                    <h3>Video: DX cluster spots and the Spot Map</h3>
-                    <p>
-                        A two-minute video, the first of a series showing YWC in action: DX cluster spots on the
-                        spectrum and in their own window, and the Spot Map showing who hears you. It has subtitles;
-                        press CC to turn them on. Or
-                        <a href="https://www.youtube.com/watch?v=GFngJOgFWR8" target="_blank" rel="noopener">watch it on YouTube</a>,
-                        where the
-                        <a href="https://www.youtube.com/playlist?list=PLGSVlQ6ghcwk" target="_blank" rel="noopener">YWC and IWC playlist</a>
-                        will collect the rest of the series.
-                    </p>
                     <iframe class="video" src="https://www.youtube-nocookie.com/embed/GFngJOgFWR8?cc_load_policy=1&amp;cc_lang_pref=en&amp;hl=en"
                         title="YWC: DX Cluster Spots and Spot Map | Yaesu Web Control" loading="lazy"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-
-                <div class="block">
-                    <h3>Spot Map: who heard you</h3>
-                    <p>
-                        The Spot Map shows on a world map who heard your FT8 signal and who you heard, from
-                        PSK Reporter, with live spots as they arrive. Your callsign comes from WSJT-X. A list
-                        beside the map gives band, signal report, distance and time, and Show, Last and km or
-                        miles narrow it down. It is a good page for a second monitor. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    </p>
-                    <p>
-                        New: a band panel shows how many stations heard you, and how many you heard, on each band;
-                        click a band to show only that band. A Best DX box gives your furthest station each way.
-                        A UTC clock sits in the top bar, and the grey line is shaded on the map, so you can see
-                        where it is day and night. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre32" target="_blank" rel="noopener">v1.7.0-pre32</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Spot_Map.png?v=2" target="_blank" rel="noopener">
-                            <img src="pictures/Spot_Map.png?v=2"
-                                alt="The Spot Map: a dark world map with the grey line shaded and Maidenhead grid squares, stations coloured for CQ, calling you, in QSO and 73 sent, lines back to your location, a Best DX box, the Bands panel, and a list of callsigns with band, SNR, distance and UTC time"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/spot-map.html" target="_blank" rel="noopener">Spot Map</a></figcaption>
-                    </figure>
-                    <p>
-                        New: stations you decode appear within seconds, straight from WSJT-X, instead of minutes later
-                        through PSK Reporter. Each one is coloured by what it is doing: yellow calling CQ, white calling
-                        you, grey in a QSO, turquoise just sent 73. Double-click a station to call it, just like
-                        double-clicking its decode in WSJT-X. Zoom in for state and province borders, and press Grid for
-                        Maidenhead grid squares. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.0-pre34" target="_blank" rel="noopener">v1.7.0-pre34</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Spot_Map_States.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Spot_Map_States.png?v=1"
-                                alt="The Spot Map zoomed in on North America, with state and province borders and abbreviations, Maidenhead grid fields, and decoded stations coloured yellow for CQ, white for calling you, grey for in QSO and turquoise for 73 sent; the list shows each callsign with a CQ, You, QSO or 73 tag"
-                                loading="lazy">
-                        </a>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3>Close YWC from the browser</h3>
-                    <p>
-                        Close YWC from any browser, even a tablet in another room, and free the radio's COM port
-                        for another program such as HRD. It's in the Radio page menu, the Classic menu bar and at
-                        the top right of the FT8 Tiles page, and opens a page with two big keys, Close YWC and
-                        Cancel. In YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    </p>
-                    <p>
-                        It works the other way too. If another program already has the COM port when YWC starts, or
-                        the port isn't there yet, YWC says which it is, keeps trying, and connects by itself as soon
-                        as the port is free, with a Reconnect now key to try at once. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>.
-                        IWC says which it is too, on the Radio page as well as the main page, in IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre14" target="_blank" rel="noopener">v1.7.1-pre14</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Close_YWC.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Close_YWC.png?v=1"
-                                alt="The Close Yaesu Web Control page: a short explanation that closing frees the radio's COM port, a red Close YWC key and a white Cancel key"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/starting.html" target="_blank" rel="noopener">Starting the application</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3 id="backup-restore">Backup &amp; Restore: pick a saved backup</h3>
-                    <p>
-                        Settings, Backup lists every backup YWC or IWC has saved, newest first, with the date and size.
-                        Press Import this one beside the one you want: no hunting for the folder in a file picker.
-                        A backup kept somewhere else, such as on a USB stick, still imports with Import from another
-                        file. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre23" target="_blank" rel="noopener">v2.5.7-pre23</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre14" target="_blank" rel="noopener">v1.7.1-pre14</a>.
-                    </p>
-                </div>
-
-                <div class="block">
-                    <h3 id="voice-setup">Voice Setup: test your words</h3>
-                    <p>
-                        A new page that checks voice control can hear each word you'll use, one at a time. Every word
-                        is a big tile: tap it, say the word up to 3 times, and the tile goes green (Works), red (Not
-                        heard, with what it heard instead) or orange (Nearly). Choose the grid size, from 1 by 1 up to
-                        6 by 6 tiles, to suit switch and eye-gaze users. Every try is saved, so you can stop and carry
-                        on later. Not for me hides a word you'd never say, so it can't be heard by mistake. Only the
-                        bands and frequencies your radio can tune are shown, and voice now reaches 2 m and 70 cm on
-                        radios that have them, such as the FT-991A. Nothing is sent to the radio from this page. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre2" target="_blank" rel="noopener">v2.5.7-pre2</a>,
-                        and in IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre2" target="_blank" rel="noopener">v1.7.1-pre2</a>,
-                        where the mode tiles include WFM on the IC-7100 and DV on the IC-7100 and IC-9700.
-                    </p>
-                    <p>
-                        Voice Setup is now one click from wherever you use voice. Right-click a mic for the list of
-                        commands, and the list starts with a Voice Setup link, on Classic, Experimental and Radio. In
-                        IWC, right-click the Radio page's VOICE key for the same list. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre5" target="_blank" rel="noopener">v2.5.7-pre5</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre4" target="_blank" rel="noopener">v1.7.1-pre4</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Voice_Setup.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Voice_Setup.png?v=1"
-                                alt="The Voice Setup page on an FTdx101MP: Numbers, Whole frequencies, Modes and Bands groups, and a 6 by 6 grid of number-word tiles from zero to megahertz, each green with Works and three green dots for three tries heard, and the frequencies each word is used in; keys below for Test this page again, Hear tries, Not for me, Grid size and Clear results"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/voice-control.html#voice-setup-test-your-words" target="_blank" rel="noopener">Voice Setup</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3 id="voice-every-view">Voice control on every view</h3>
-                    <p>
-                        The voice mics now work on all three main views, not just Classic. In the Experimental UI they
-                        are in the VFO A and VFO B panels. On the Radio page, the VOICE key under WINDOWS opens a
-                        window with a mic for MAIN and, on dual-receiver radios, SUB, each with its step size, plus a
-                        link to Voice Setup. Hold a mic and speak, then let go; right-click it for the list of
-                        commands. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre3" target="_blank" rel="noopener">v2.5.7-pre3</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Radio_Voice.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Radio_Voice.png?v=1"
-                                alt="The Radio page on an FTdx101MP with the VOICE window open: a MAIN panel with a 1 Hz step list and a red mic key, a SUB panel with a 100 kHz step list and a red mic key, a note saying hold a mic key and speak then let go, and a VOICE SETUP link; the VOICE key under WINDOWS shows OPEN"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/voice-control.html#enabling-voice-control" target="_blank" rel="noopener">Enabling voice control</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3 id="voice-keyer">Voice Keyer: one page for every message</h3>
-                    <p>
-                        CQ calls, your call sign and a contest exchange, sent at a click. The PC voice keyer and the
-                        radio's own voice keyer are now one Voice Keyer page, with a switch at the top: Messages kept
-                        in This computer or The radio. On This computer, record as many messages as you like, from
-                        the shack PC's microphone or the one on the tablet or laptop you're using; they're kept as
-                        .wav files on the shack PC, and YWC or IWC keys the radio and plays them over its USB audio.
-                        It finds the radio's own sound device by its USB connection, so with two radios on one PC
-                        the message goes to the right one. On The radio, the keys play the messages recorded in the
-                        radio's memories: PB1 to PB5 on a Yaesu, T1 to T8 on an Icom. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre7" target="_blank" rel="noopener">v2.5.7-pre7</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre5" target="_blank" rel="noopener">v1.7.1-pre5</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Voice_Keyer.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Voice_Keyer.png?v=1"
-                                alt="The Voice Keyer page with This computer chosen: the switch Messages kept in This computer or The radio (PB1 to PB5) at the top, then the Name box, Record (after the beep) and Stop, and twelve example messages as blue buttons five to a row, each with its number, name and length, and Setup folded away at the bottom"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Example messages. Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/voice-keyer.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/voice-keyer.html" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3 id="rotator">Rotator: point the beam from the browser</h3>
-                    <p>
-                        See where your beam points and turn it, from the shack or from anywhere you can open the
-                        page. It works with a Yaesu GS-232A or GS-232B rotator controller on a COM port, or any box
-                        that copies one (ERC and many other rotator interfaces). Type a bearing or press a compass
-                        point, or type a callsign and press Find heading for the short and long path, worked out
-                        from your grid. STOP, or the Esc key, stops it at once. The Callsign Lookup page, the DX
-                        Spots list and the Spot Map all give you the heading to a station. Tick Turn the beam when
-                        I call a station in Settings, and calling a station from the Spot Map turns the beam to it
-                        too. The rotator turns only when you ask it to. Tested by Rick W2JAZ on his Yaesu
-                        G-800DXA. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre8" target="_blank" rel="noopener">v2.5.7-pre8</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre6" target="_blank" rel="noopener">v1.7.1-pre6</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Rotator.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Rotator.png?v=1"
-                                alt="The Rotator page: a compass with the beam needle at 287 degrees west and a large 287° W readout beside a red STOP button, a Turn to box with eight compass point buttons, and Point at a station with W1AW looked up: United States, 6,585 km, with buttons Turn to 293° NW (short path) and Turn to 113° SE (long path)"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Example heading. Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/rotator.html" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/rotator.html#rotator" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                </div>
-
-                <div class="block">
-                    <h3 id="setup-wizard">Setup wizard: one question at a time</h3>
-                    <p>
-                        The first time you start it, the browser opens on the setup wizard. It asks which radio, which
-                        port (the radio's CAT port is marked), which baud rate and which band plan, then tests the
-                        connection. Nothing is transmitted. Run it again any time from the green Setup wizard tab on
-                        Settings, or from the tray icon. If the program can't open the radio's port when it starts,
-                        it opens the wizard for you. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre10" target="_blank" rel="noopener">v2.5.7-pre10</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre8" target="_blank" rel="noopener">v1.7.1-pre8</a>.
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Setup_Wizard_Tab.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Setup_Wizard_Tab.png?v=1"
-                                alt="The top of the YWC Settings page: a green Setup wizard tab with a magic wand icon sits above the tabs Overview, Radio, Audio and SDR, Programs and Spots, CW and RTTY, Voice and Accessibility, Rotator, Network, Backup and All settings"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">The Setup wizard tab on Settings. <a href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/quick-start.html" target="_blank" rel="noopener">YWC quick start</a> | Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/first-setup.html#setup-wizard" target="_blank" rel="noopener">YWC</a> | <a href="https://mm5agm.co.uk/Icom_Web_Control/getting-started/first-setup.html#setup-wizard" target="_blank" rel="noopener">IWC</a></figcaption>
-                    </figure>
-                    <figure>
-                        <a class="shot" href="pictures/Setup_Wizard_Port.png?v=1" target="_blank" rel="noopener">
-                            <img src="pictures/Setup_Wizard_Port.png?v=1"
-                                alt="The YWC setup wizard, step 2 of 7: Which port? COM4 is marked with a star as the radio's CAT port and COM3 is labelled the radio's other port, not for CAT; the IC-7300MK2's ports are listed by name. A green line says COM4 looks like your radio"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Step 2: the radio's CAT port has a star, so you don't have to guess which COM port it is.</figcaption>
-                    </figure>
-                    <p>
-                        After the band plan, the wizard asks your callsign and grid square (both optional), then
-                        <strong>What else do you want to use?</strong> Tick FT8, DX spots, a logger, Remote Audio, a
-                        spectrum, CW, voice control or the rotator, and you get one short page for each, with the
-                        settings that matter and links to the rest. Tick nothing and you're done. In YWC
-                        <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre11" target="_blank" rel="noopener">v2.5.7-pre11</a>
-                            and IWC
-                        <a href="https://github.com/mm5agm/Icom_Web_Control/releases/tag/v1.7.1-pre9" target="_blank" rel="noopener">v1.7.1-pre9</a>
-                        (IWC has no Remote Audio or spectrum page).
-                    </p>
-                    <figure>
-                        <a class="shot" href="pictures/Setup_Wizard_Tick_Boxes.png?v=2" target="_blank" rel="noopener">
-                            <img src="pictures/Setup_Wizard_Tick_Boxes.png?v=2"
-                                alt="The YWC setup wizard, step 7 of 15: What else do you want to use? Tick boxes, all ticked, for FT8 and other data modes with WSJT-X, DX spots from a DX cluster, a logging program, Remote Audio, a spectrum and waterfall, CW, voice control and rotator. Back and Next buttons at the bottom"
-                                loading="lazy">
-                        </a>
-                        <figcaption class="note">Step 7: tick what you want and the wizard shows a page for each.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="specs">
-                    <div>
-                        <h4>Supported radios</h4>
-                        <div class="chips">
-                            <span class="chip">FTdx101MP</span>
-                            <span class="chip">FTdx101D</span>
-                            <span class="chip">FTdx10</span>
-                            <span class="chip">FT-710</span>
-                            <span class="chip">FTDX3000</span>
-                            <span class="chip">FT-991A</span>
-                            <span class="chip">FTDX1200</span>
-                            <span class="chip">FTDX5000MP</span>
-                            <span class="chip">FTDX5000D</span>
-                            <span class="chip">FT-847</span>
-                            <span class="chip">FT-817</span>
-                            <span class="chip">FT-818</span>
-                            <span class="chip">FT-857</span>
-                            <span class="chip">FT-897</span>
-                        </div>
-                        <p class="note">
-                            The FT-847, FT-817, FT-818, FT-857 and FT-897 are new in v2.5.6. Their older CAT reaches the frequency, mode and meters, so
-                            YWC hides the other controls. They haven't been tried on a real radio yet.
-                            The FTDX1200 is new in
-                            <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.7-pre26" target="_blank" rel="noopener">v2.5.7-pre26</a> (testers wanted).
-                        </p>
-                    </div>
-                    <div>
-                        <h4>Runs on</h4>
-                        <div class="chips">
-                            <span class="chip">Windows</span>
-                            <span class="chip">macOS</span>
-                            <span class="chip">Linux</span>
-                            <span class="chip">Docker / Raspberry Pi</span>
-                        </div>
-                        <p class="note">
-                            The SDR spectrum display is Windows only. On macOS, Linux and Docker you
-                            can use the radio's own screen instead, captured from its DVI socket.
-                            These versions are the work of Fabio Valente, CR7CDC.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="buttons" style="justify-content:flex-start">
-                    <a class="btn primary" href="https://github.com/mm5agm/Yaesu_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download</a>
-                    <a class="btn" href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/quick-start.html" target="_blank" rel="noopener">Quick start</a>
-                    <a class="btn" href="https://mm5agm.co.uk/Yaesu_Web_Control/" target="_blank" rel="noopener">User manual</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_Web_Control" target="_blank" rel="noopener">Source on GitHub</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_Web_Control/discussions" target="_blank" rel="noopener">Discussions</a>
-                    <a class="btn" href="https://www.facebook.com/groups/yaesuicomwebcontrol" target="_blank" rel="noopener">Facebook group</a>
-                </div>
-                <p class="note">
-                    The installer isn't code-signed, so Windows or your antivirus may warn about it.
-                    <a href="https://mm5agm.co.uk/Yaesu_Web_Control/getting-started/install.html#windows-security-warnings" target="_blank" rel="noopener">Here's what to do</a>.
-                </p>
-            </div>
-        </section>
-
-        <!-- ---------- Icom Web Control ---------- -->
-        <section class="product" id="iwc">
-            <div class="wrap">
-                <div class="product-head">
-                    <h2>Icom Web Control</h2>
-                    <span class="tag">IWC</span>
-                </div>
-                <p class="lead">
-                    The companion to YWC for Icom CI-V transceivers. As well as everything
-                    <a href="#both">in both programs</a>, IWC gives you frequency and mode, meters, PTT,
-                    the RX DSP, ATU and the radio's own spectrum scope for both VFOs from the browser,
-                    with no SDR needed.
-                </p>
-                <div class="badges">
-                    <img src="https://img.shields.io/github/v/release/mm5agm/Icom_Web_Control?style=flat-square&label=Latest"
-                        alt="Latest release">
-                    <img src="https://img.shields.io/github/downloads/mm5agm/Icom_Web_Control/total?style=flat-square&label=Downloads"
-                        alt="Downloads">
-                    <img src="https://img.shields.io/badge/Licence-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
-                </div>
-
-                <div class="views">
-                    <input type="radio" name="views-iwc" id="views-iwc-1" checked>
-                    <input type="radio" name="views-iwc" id="views-iwc-2">
-                    <input type="radio" name="views-iwc" id="views-iwc-3">
-                    <input type="radio" name="views-iwc" id="views-iwc-4">
-                    <input type="radio" name="views-iwc" id="views-iwc-5">
-                    <div class="view-tabs">
-                        <label for="views-iwc-1">Radio panel</label>
-                        <label for="views-iwc-2">Classic</label>
-                        <label for="views-iwc-3">Experimental</label>
-                        <label for="views-iwc-4">MOD IN</label>
-                        <label for="views-iwc-5">Log4OM</label>
-                    </div>
-                    <a class="shot" href="pictures/IWC_Radio_Panel.png?v=3" target="_blank" rel="noopener">
-                        <img src="pictures/IWC_Radio_Panel.png?v=3"
-                            alt="IWC Radio panel on an IC-7300 MkII, with VFO A on 14.074 MHz showing FT8 signals on the CI-V scope and waterfall, VFO B on 40 m, the TUNE and TX keys, the main dial, and the Views dropdown in the header"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/IWC_Classic.png?v=2" target="_blank" rel="noopener">
-                        <img src="pictures/IWC_Classic.png?v=2"
-                            alt="IWC Classic page with the Views dropdown, meters, a spectrum for VFO A on 20 m and VFO B on 40 m side by side with DX spots, and a card for each VFO"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/IWC_Experimental.png?v=2" target="_blank" rel="noopener">
-                        <img src="pictures/IWC_Experimental.png?v=2"
-                            alt="IWC Experimental UI: dockable panels for meters, levels, VFO actions and buttons, a spectrum for VFO A on 20 m and VFO B on 40 m side by side with DX spots, and a card for each VFO"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/IWC_Mod_In.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/IWC_Mod_In.png?v=1"
-                            alt="IWC Radio panel with the MOD IN key pressed: its list shows DATA OFF MOD, in use now, set to MIC,USB, and DATA MOD set to USB, each with a tick, and the other choices MIC, USB, ACC, MIC,ACC and LAN"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/IWC_Log4OM_CAT.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/IWC_Log4OM_CAT.png?v=1"
-                            alt="Log4OM 2 connected to IWC through its rigctld bridge: CAT is lit green in the bottom bar, and the frequency displays show 10.137 MHz CW from the IC-7300 MkII"
-                            loading="lazy">
-                    </a>
-                </div>
-
-                <div class="grid">
-                    <div class="card">
-                        <h3>CI-V spectrum scope</h3>
-                        <p>The radio's own scope and waterfall, streamed to the browser.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Watch both VFOs</h3>
-                        <p>A scope for VFO A and one for VFO B, even on different bands. X-Watch looks at the
-                            other band every few seconds, and one click turns it off during a QSO.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Back up the radio's menu</h3>
-                        <p>On the MkII, save the radio's own menu and front panel settings to a file and put them back. On the IC-7300, IC-7100 and IC-9700, the front panel settings (from v1.7.1-pre15, testers wanted).</p>
-                    </div>
-                    <div class="card">
-                        <h3>Choose the transmit audio</h3>
-                        <p>MOD IN on the Radio panel sets DATA OFF MOD and DATA MOD (MIC, USB, ACC and so on)
-                            without going into the radio's menu. In the v1.7.0-pre11 pre-release.</p>
-                    </div>
-                </div>
-
-                <div class="specs">
-                    <div>
-                        <h4>Supported radios</h4>
-                        <div class="chips">
-                            <span class="chip">IC-7300</span>
-                            <span class="chip">IC-7300 MkII</span>
-                            <span class="chip">IC-9700</span>
-                        </div>
-                        <p class="note">
-                            The IC-9700 is new, in the v1.7.0 pre-releases. Receive and transmit have been
-                            tried on 2 m and 70 cm. IWC controls the Main band only.
-                        </p>
-                    </div>
-                    <div>
-                        <h4>Runs on</h4>
-                        <div class="chips">
-                            <span class="chip">Windows</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="buttons" style="justify-content:flex-start">
-                    <a class="btn primary" href="https://github.com/mm5agm/Icom_Web_Control/releases/latest" target="_blank" rel="noopener">⬇ Download</a>
-                    <a class="btn" href="https://mm5agm.co.uk/Icom_Web_Control/" target="_blank" rel="noopener">User manual</a>
-                    <a class="btn" href="https://github.com/mm5agm/Icom_Web_Control" target="_blank" rel="noopener">Source on GitHub</a>
-                    <a class="btn" href="https://github.com/mm5agm/Icom_Web_Control/discussions" target="_blank" rel="noopener">Discussions</a>
-                    <a class="btn" href="https://www.facebook.com/groups/yaesuicomwebcontrol" target="_blank" rel="noopener">Facebook group</a>
-                </div>
-                <p class="note">
-                    The installer isn't code-signed, so Windows or your antivirus may warn about it.
-                    <a href="https://mm5agm.co.uk/Icom_Web_Control/getting-started/install.html#windows-security-warnings" target="_blank" rel="noopener">Here's what to do</a>.
-                </p>
-            </div>
-        </section>
-
-        <!-- ---------- Yaesu ACC Spectrum ---------- -->
-        <section class="product" id="acc">
-            <div class="wrap">
-                <div class="product-head">
-                    <h2>Yaesu ACC Spectrum</h2>
-                    <span class="tag">New</span>
-                </div>
-                <p class="lead">
-                    The FTdx101 sends its own scope data out of the ACC socket on the back. With an
-                    ESP32-S3 board, a cable, six resistors and a link wire, I read it on the PC over USB: the Main and
-                    Sub spectrum, 25 times a second, with the frequencies, the span and the audio scope,
-                    all from the radio's own data. No SDR, no IF tap and nothing inside the radio.
-                    It's receive-only: nothing here keys the radio.
-                </p>
-                <p>
-                    <strong>The FTDX10 works too</strong>, with the same board, wiring and firmware. The viewer
-                    tells the two radios apart on its own and shows the FTDX10's one receiver. It's in the
-                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/viewer-v1.1.0-pre4" target="_blank" rel="noopener">viewer 1.1.0-pre4</a>
-                    pre-release, and in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                    FTDX10 support is the work of
-                    <a href="https://github.com/Eugen68" target="_blank" rel="noopener">Eugene YO9VA</a>,
-                    from captures on his own radio. He has since found where the FTDX10 keeps its audio
-                    scope settings, so the attenuators and timebase show for it too: in library 0.4.1 on
-                    nuget.org, in viewer 1.1.0-pre4, and in YWC <a href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.6" target="_blank" rel="noopener">v2.5.6</a>.
-                </p>
-                <p>
-                    <strong>New: the scope on a web page, over Wi-Fi.</strong> With
-                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/firmware-v3.0.7" target="_blank" rel="noopener">firmware 3.0.7</a>,
-                    the board joins your home network, and any browser on it can show the scope, the
-                    waterfall and the audio scope for Main and Sub: a phone, a tablet or another PC, with
-                    nothing to install. USB works as before, at the same time. The Wi-Fi firmware is
-                    Eugene's work too, and ACC Firmware Flasher in
-                    <a href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/tag/viewer-v1.1.0-pre5" target="_blank" rel="noopener">viewer 1.1.0-pre5</a>
-                    comes with it.
-                </p>
-                <p class="note">
-                    Most of this project was written by Claude, Anthropic's AI model, working in Claude Code.
-                    I gave the guidance and suggestions, did the hands-on testing at the bench, and took the
-                    oscilloscope traces.
-                </p>
-                <div class="badges">
-                    <img src="https://img.shields.io/github/v/release/mm5agm/Yaesu_ACC_Spectrum?style=flat-square&label=Latest&display_name=release"
-                        alt="Latest release of ACC Spectrum Viewer">
-                    <img src="https://img.shields.io/badge/Licence-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
-                    <img src="https://img.shields.io/badge/Library-LGPL--3.0-blue?style=flat-square" alt="Library LGPL-3.0">
-                </div>
-
-                <div class="views">
-                    <input type="radio" name="views-acc" id="views-acc-1" checked>
-                    <input type="radio" name="views-acc" id="views-acc-2">
-                    <input type="radio" name="views-acc" id="views-acc-3">
-                    <input type="radio" name="views-acc" id="views-acc-4">
-                    <input type="radio" name="views-acc" id="views-acc-5">
-                    <div class="view-tabs">
-                        <label for="views-acc-1">Waterfall</label>
-                        <label for="views-acc-2">3DSS</label>
-                        <label for="views-acc-3">Audio</label>
-                        <label for="views-acc-4">Wiring</label>
-                        <label for="views-acc-5">Wi-Fi</label>
-                    </div>
-                    <a class="shot" href="pictures/ACC_Waterfall.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/ACC_Waterfall.png?v=1"
-                            alt="Live from the FTdx101MP's ACC socket: Main on 14,074 kHz and Sub on 7,074 kHz, each a trace above a waterfall, with the FT8 signals on each band"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/ACC_3DSS.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/ACC_3DSS.png?v=1"
-                            alt="The same two bands in a 3DSS view: the last 40 traces stacked in perspective, the FT8 signals standing up as a ridge on each"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/ACC_Audio.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/ACC_Audio.png?v=1"
-                            alt="The viewer with the audio scopes beside the scopes: Main on 14,074 kHz and Sub on 18,100 kHz FT8, each AF-FFT from 0 to 4 kHz above an audio waterfall, where the FT8 stations are vertical stripes and the gaps between cycles are dark lines across"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/ACC_Wiring.jpg?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/ACC_Wiring.jpg?v=1"
-                            alt="The ESP32-S3 on a screw-terminal board, with each ACC pin's wire and its 470 ohm series resistor labelled"
-                            loading="lazy">
-                    </a>
-                    <a class="shot" href="pictures/ACC_WiFi.png?v=1" target="_blank" rel="noopener">
-                        <img src="pictures/ACC_WiFi.png?v=1"
-                            alt="The board's own web page in a browser over Wi-Fi, at 26 frames a second from the FTdx101: Main on 14,099 kHz and Sub on 14,074 kHz FT8, each a trace above a waterfall, with each receiver's audio scope beside it"
-                            loading="lazy">
-                    </a>
-                </div>
-                <p class="note">
-                    The wire colours in the wiring picture are from a ready-made 13-pin plug with wires made by
-                    Icom, the ACC lead for the IC-7300MK2. Another lead may use other colours, so go by the pin
-                    numbers.
-                </p>
-
-                <div class="grid">
-                    <div class="card">
-                        <h3>Main and Sub, from the radio</h3>
-                        <p>850 points a row for each receiver, with the VFO, the span and Center, Cursor or
-                            Fix all in the radio's own data, so there's no CAT polling and Cursor and Fix
-                            work too.</p>
-                    </div>
-                    <div class="card">
-                        <h3>A viewer that checks your wiring</h3>
-                        <p>ACC Spectrum Viewer for Windows finds the board, shows Main and Sub with a
-                            3DSS view, and checks the wiring wire by wire. ACC Firmware Flasher comes
-                            with it, so the firmware goes on with nothing else to install.</p>
-                    </div>
-                    <div class="card">
-                        <h3>The audio scope, as a waterfall</h3>
-                        <p>Each receiver's AF-FFT, 0 to 4 kHz, comes from the ACC socket too, with an
-                            audio waterfall under it that holds a whole FT8 cycle: every station is a
-                            stripe. The radio's oscilloscope is a click away. In the viewer's 1.1.0
-                            pre-release, and in YWC's MULTI group in v2.5.6.</p>
-                    </div>
-                    <div class="card">
-                        <h3>My own firmware</h3>
-                        <p>Written from scratch for the ESP32-S3, one file to flash. It also counts the
-                            signals on each wire, to check the wiring. From version 3 it serves the
-                            scope over Wi-Fi as well, thanks to Eugene YO9VA.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Every line on an oscilloscope</h3>
-                        <p>Each line of the ACC socket was measured before anything was connected, with
-                            and without the ESP32, and every trace is published. All of them are 3.3 V
-                            logic on the FTdx101MP.</p>
-                    </div>
-                    <div class="card">
-                        <h3>As good as an SDR, at some spans</h3>
-                        <p>Against two SDRplay receivers on the radio's IF outputs, the ACC scope with
-                            Refine showed more weak signals at 1&ndash;2 kHz and from 200 kHz to 1 MHz,
-                            the same at 5&ndash;20 kHz, and fewer at 50&ndash;100 kHz. The SDR follows
-                            changes faster and goes wider than 1 MHz.</p>
-                    </div>
-                    <div class="card">
-                        <h3>In Yaesu Web Control, and other programs</h3>
-                        <p>YWC v2.5.5 shows it in its spectrum panels, with Refine
-                            and a warning when the radio's scope LEVEL is too low. The .NET library is
-                            on <a href="https://www.nuget.org/packages/YaesuAccScope" target="_blank" rel="noopener">nuget.org</a>
-                            under the LGPL, and the data format is written down for any language.</p>
-                    </div>
-                </div>
-
-                <div class="specs">
-                    <div>
-                        <h4>Tested on</h4>
-                        <div class="chips">
-                            <span class="chip">FTdx101MP</span>
-                        </div>
-                        <p class="note">The FTdx101D should be the same, but I haven't been able to try one.</p>
-                    </div>
-                    <div>
-                        <h4>You need</h4>
-                        <div class="chips">
-                            <span class="chip">ESP32-S3 board</span>
-                            <span class="chip">13-pin mini-DIN cable</span>
-                            <span class="chip">Six 470 ohm resistors</span>
-                            <span class="chip">A short link wire</span>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="note" style="margin-bottom:20px">
-                    <strong>This is an experiment, and you wire your radio at your own risk.</strong>
-                    One ACC pin carries 13.8 V and two key the transmitter, so follow the bench notes in the
-                    project before you plug anything in.
-                </p>
-
-                <div class="buttons" style="justify-content:flex-start">
-                    <a class="btn primary" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum" target="_blank" rel="noopener">The project on GitHub</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/releases/latest" target="_blank" rel="noopener">Viewer and firmware</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/docs/setup-guide.md" target="_blank" rel="noopener">Setup guide</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/docs/best-picture.md" target="_blank" rel="noopener">Getting the best picture</a>
-                    <a class="btn" href="https://github.com/mm5agm/Yaesu_ACC_Spectrum/blob/main/library/README.md" target="_blank" rel="noopener">The library</a>
                 </div>
             </div>
         </section>
@@ -1651,8 +238,10 @@
                 <p>
                     Thanks to Fabio Valente, CR7CDC, for the radio-screen capture, Remote Audio, the
                     Experimental UI, and the macOS, Linux and Docker versions of YWC, including running
-                    it on a Raspberry Pi. Thanks also to Bruce, VK2RT, whose requests and testing shaped
-                    RTTY Contest, and to NK8O, whose FT-991A Companion gave me the idea for how to key
+                    it on a Raspberry Pi. Thanks to Eugene YO9VA for the FTDX10 and Wi-Fi work on ACC
+                    Spectrum, to krisfail for his fixes and the SDR work in YWC, to Bruce VK2RT, whose
+                    requests and testing shaped RTTY Contest, to Rick W2JAZ and Mike 2E0UMF for their
+                    ideas and testing, and to NK8O, whose FT-991A Companion gave me the idea for how to key
                     a radio from a remote paddle.
                 </p>
                 <p>
