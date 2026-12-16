@@ -469,6 +469,8 @@
                             what it's doing: yellow calling CQ, white calling you, grey in a QSO, turquoise just sent
                             73. Double-click one to call it. A band panel, a Best DX box, the grey line, state
                             borders and Maidenhead squares. A good page for a second monitor.
+                            New in the YWC v2.5.8-pre3 and IWC v1.7.2-pre3 test builds: seven maps to choose from,
+                            including one with each country in its own colour, and any of them as a globe.
                             Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/spot-map.html" target="_blank" rel="noopener">YWC</a> |
                             <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/spot-map.html" target="_blank" rel="noopener">IWC</a>
                         </p>
@@ -476,13 +478,20 @@
                     <div class="views">
                         <input type="radio" name="views-map" id="views-map-1" checked>
                         <input type="radio" name="views-map" id="views-map-2">
+                        <input type="radio" name="views-map" id="views-map-3">
                         <div class="view-tabs">
                             <label for="views-map-1">World</label>
-                            <label for="views-map-2">States and grid</label>
+                            <label for="views-map-2">Globe</label>
+                            <label for="views-map-3">States and grid</label>
                         </div>
-                        <a class="shot" href="../pictures/Spot_Map.png?v=2" target="_blank" rel="noopener">
-                            <img width="2080" height="1176" src="../pictures/Spot_Map.png?v=2"
-                                alt="The Spot Map: a dark world map with the grey line shaded, stations coloured for CQ, calling you, in QSO and 73 sent, a Best DX box, the Bands panel, and a list of callsigns with band, SNR, distance and UTC time"
+                        <a class="shot" href="../pictures/Spot_Map.png?v=3" target="_blank" rel="noopener">
+                            <img width="2080" height="1176" src="../pictures/Spot_Map.png?v=3"
+                                alt="The Spot Map: a world map with each country in its own colour and the night side shaded, stations coloured for CQ, in QSO and 73 sent, the Choose a map box with a picture of each of seven maps, a Best DX box, the Bands panel, and a list of callsigns with band, SNR, distance and UTC time"
+                                loading="lazy">
+                        </a>
+                        <a class="shot" href="../pictures/Spot_Map_Globe.png?v=1" target="_blank" rel="noopener">
+                            <img width="2080" height="1176" src="../pictures/Spot_Map_Globe.png?v=1"
+                                alt="The Spot Map as a globe: each country in its own colour on a round Earth with the night side shaded, and curved lines rising from Scotland to each station"
                                 loading="lazy">
                         </a>
                         <a class="shot" href="../pictures/Spot_Map_States.png?v=1" target="_blank" rel="noopener">
@@ -1136,6 +1145,7 @@
                         <tr><td>DX cluster spots on the spectrum and in a list</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Watch list with popup and beep</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Spot Map (PSK Reporter and your own WSJT-X decodes)</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>Spot Map: choice of seven maps, and a globe</td><td>Test build (v2.5.8-pre3)</td><td>Test build (v1.7.2-pre3)</td></tr>
                         <tr><td>Callsign Lookup (offline; callbook optional)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Propagation (solar flux, K and A index)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>QSO Recorder (receive audio only)</td><td>✓</td><td>✓</td></tr>
