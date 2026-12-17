@@ -1089,6 +1089,35 @@
                 <div class="block feature">
                     <div>
                         <div class="has"><span class="both">YWC + IWC</span></div>
+                        <h3 id="swr-stop">High SWR stop</h3>
+                        <p>
+                            If the SWR goes over your stop limit, YWC and IWC turn transmit off, whichever program
+                            keyed the radio and even with no page open. The setup wizard asks for the limit and
+                            suggests 3.0; you can change it or switch it off in Settings. It leaves the antenna tuner
+                            alone, and any transmission with the power set to 10 W or less, so you can still tune up.
+                        </p>
+                        <p>
+                            It can't release a microphone PTT or footswitch you're holding down, and it needs the radio
+                            to report its SWR, which the FT-817, FT-818, FT-847, FT-857 and FT-897 don't. Keep the
+                            radio's own protection as well. New in the test builds (YWC v2.5.8-pre9, IWC v1.7.2-pre6)
+                            and so far tested only with a simulated radio.
+                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/settings.html#high-swr-stop" target="_blank" rel="noopener">YWC</a> |
+                            <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/settings.html#high-swr-stop" target="_blank" rel="noopener">IWC</a>
+                        </p>
+                    </div>
+                    <figure>
+                        <a class="shot" href="../pictures/SWR_Stop.png?v=1" target="_blank" rel="noopener">
+                            <img width="1100" height="530" src="../pictures/SWR_Stop.png?v=1"
+                                alt="The IWC Radio panel with a red box across the top: Transmit stopped: high SWR, 4.4 : 1, over your stop limit of 3.0 : 1"
+                                loading="lazy">
+                        </a>
+                        <figcaption class="note">Made with a simulated radio, without transmitting.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="block feature">
+                    <div>
+                        <div class="has"><span class="both">YWC + IWC</span></div>
                         <h3 id="alerts">High SWR and high ALC alerts</h3>
                         <p>
                             If the SWR goes over your limit while the radio transmits, a large red box appears at the
@@ -1195,6 +1224,7 @@
                         <tr class="section"><td colspan="3"><strong>Safety</strong></td></tr>
                         <tr><td>Transmit turns itself off if the page, browser or network goes</td><td>✓</td><td>✓</td></tr>
                         <tr><td>TX timeout warning</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>Transmit stops on a high SWR (test build)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>High SWR and ALC alerts, whatever program keyed the radio</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Tested on a dummy load</td><td>✓ (FTdx101MP)</td><td>✓ (IC-7300 MkII)</td></tr>
                         <tr class="section"><td colspan="3"><strong>Getting started and help</strong></td></tr>
