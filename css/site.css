@@ -388,3 +388,12 @@ section.product.programs-first { border-top: none; padding-top: 40px; }
 .features-top .intro { margin-bottom: 16px; }
 .features-top .toc { margin: 0; }
 section.group#start { border-top: none; padding-top: 24px; }
+
+/* ---------- Home page: what the latest pre-release adds ---------- */
+#prerelease { scroll-margin-top: 60px; }
+#prerelease .products { margin-top: 24px; }
+.product-card h3 { margin: 0; font-size: 1.4rem; }
+.changes { margin: 0; padding-left: 20px; color: var(--muted); }
+.changes li { margin: 0 0 10px; }
+.changes em { color: var(--amber); font-style: normal; }
+.changes strong, #prerelease .product-card p strong { color: var(--text); }
