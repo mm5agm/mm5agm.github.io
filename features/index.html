@@ -458,6 +458,10 @@
                             DX cluster spots on the spectrum and in a list of their own, with a popup and beep when
                             a callsign or prefix you're watching appears. Watched stations are drawn in red.
                             Clusters that ask for a password can have one, kept out of backups and logs.
+                            New in the YWC v2.5.8-pre12 and IWC v1.7.2-pre7 test builds: Reverse Beacon Network
+                            (RBN) spots, for CW and RTTY, in the same list and on the spectrum, each with its own
+                            switch. Filter them by continent, to WWA stations, or to receivers
+                            near you, within a distance you choose.
                             Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/dx-spots.html" target="_blank" rel="noopener">YWC</a> |
                             <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/dx-spots.html" target="_blank" rel="noopener">IWC</a>
                         </p>
@@ -473,6 +477,9 @@
                             including one with each country in its own colour, and any of them as a globe.
                             New in v2.5.8-pre4 and v1.7.2-pre4: only the newest stations get a line, and the dots grow
                             as you zoom in, so a busy band is easier to read. One click brings every line back.
+                            New in v2.5.8-pre12 and v1.7.2-pre7: an RBN button shows which skimmers hear your own
+                            CW or RTTY, and from v2.5.8-pre13 and v1.7.2-pre8 the RBN stations can go on the map
+                            too, with the DX Spots filters. Their positions are approximate, from the callsign.
                             Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/spot-map.html" target="_blank" rel="noopener">YWC</a> |
                             <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/spot-map.html" target="_blank" rel="noopener">IWC</a>
                         </p>
@@ -481,10 +488,12 @@
                         <input type="radio" name="views-map" id="views-map-1" checked>
                         <input type="radio" name="views-map" id="views-map-2">
                         <input type="radio" name="views-map" id="views-map-3">
+                        <input type="radio" name="views-map" id="views-map-4">
                         <div class="view-tabs">
                             <label for="views-map-1">World</label>
                             <label for="views-map-2">Globe</label>
                             <label for="views-map-3">States and grid</label>
+                            <label for="views-map-4">RBN spots</label>
                         </div>
                         <a class="shot" href="../pictures/Spot_Map.png?v=4" target="_blank" rel="noopener">
                             <img width="2080" height="1176" src="../pictures/Spot_Map.png?v=4"
@@ -499,6 +508,11 @@
                         <a class="shot" href="../pictures/Spot_Map_States.png?v=1" target="_blank" rel="noopener">
                             <img width="1600" height="900" src="../pictures/Spot_Map_States.png?v=1"
                                 alt="The Spot Map zoomed in on North America, with state and province borders, Maidenhead grid fields, and decoded stations coloured by what they are doing"
+                                loading="lazy">
+                        </a>
+                        <a class="shot" href="../pictures/DX-Spots-RBN.png?v=1" target="_blank" rel="noopener">
+                            <img width="900" height="420" src="../pictures/DX-Spots-RBN.png?v=1"
+                                alt="The DX Spots window with RBN spots switched on: switches for RBN spots and On the spectrum, a continent choice of Europe, a WWA only box, Near me ticked within 100 miles of a grid square, and a list with one spot from an RBN skimmer and one from the cluster"
                                 loading="lazy">
                         </a>
                     </div>
@@ -1177,10 +1191,13 @@
                         <tr><td>Band buttons go back to your last frequency and mode on each band</td><td>Test build (v2.5.8-pre1)</td><td>✓</td></tr>
                         <tr><td>Memories (up to 1,000, as tiles; ADIF import)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>DX cluster spots on the spectrum and in a list</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>RBN spots in the list and on the spectrum, filtered by continent, WWA or near you</td><td>Test build (v2.5.8-pre12)</td><td>Test build (v1.7.2-pre7)</td></tr>
                         <tr><td>Watch list with popup and beep</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Spot Map (PSK Reporter and your own WSJT-X decodes)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Spot Map: choice of seven maps, and a globe</td><td>Test build (v2.5.8-pre3)</td><td>Test build (v1.7.2-pre3)</td></tr>
                         <tr><td>Spot Map: lines for the newest stations only, dots that grow as you zoom</td><td>Test build (v2.5.8-pre4)</td><td>Test build (v1.7.2-pre4)</td></tr>
+                        <tr><td>Spot Map: RBN, who hears your CW or RTTY</td><td>Test build (v2.5.8-pre12)</td><td>Test build (v1.7.2-pre7)</td></tr>
+                        <tr><td>Spot Map: RBN stations on the map</td><td>Test build (v2.5.8-pre13)</td><td>Test build (v1.7.2-pre8)</td></tr>
                         <tr><td>Callsign Lookup (offline; callbook optional)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Propagation (solar flux, K and A index)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>QSO Recorder (receive audio only)</td><td>✓</td><td>✓</td></tr>
