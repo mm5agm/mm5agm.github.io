@@ -160,9 +160,10 @@
                             <h3>Yaesu Web Control</h3>
                             <span class="tag">YWC</span>
                         </div>
-                        <p>Current release <strong>v2.5.7</strong>. Latest pre-release <strong>v2.5.8-pre15</strong>, 19 December 2026.</p>
+                        <p>Current release <strong>v2.5.7</strong>. Latest pre-release <strong>v2.5.8-pre16</strong>, 19 December 2026.</p>
                         <ul class="changes">
                             <li><strong>Radio port lines kept low.</strong> YWC no longer raises the DTR and RTS lines on the radio's COM port, which could make a radio set to key on RTS or DTR go into transmit. Tested on an FTdx101MP with CAT RTS off and on.</li>
+                            <li><strong>Log notes changes YWC didn't make.</strong> When the radio goes into transmit or split, the log says whether YWC or a program connected through it caused it, to help find another program sharing the port. <em>Still to do:</em> a try with a port splitter.</li>
                             <li><strong>Reverse Beacon Network.</strong> CW and RTTY spots from the RBN in DX Spots and on the spectrum, with continent, award and near-me filters. The Spot Map can show which receivers hear you calling CQ, and the stations calling CQ: click one to tune to it. Off until you turn it on. Live spots work. <em>Still to do:</em> "who hears me" with real reports. <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/dx-spots.html#reverse-beacon-network-spots" target="_blank" rel="noopener">Manual</a></li>
                             <li><strong>HRD Logbook v6.</strong> It gets the frequency and band from YWC again, and works for a user with HRD Logbook v6.</li>
                             <li><strong>Transmit stops on a high SWR.</strong> Before, YWC only warned you. It is on when you update, at 3.0 : 1, and you can change the limit or turn it off. <em>Still to do:</em> a test on a real mismatch. <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/settings.html#high-swr-stop" target="_blank" rel="noopener">Manual</a></li>
@@ -176,7 +177,7 @@
                             <li><strong>ACC scope on the FTdx10.</strong> Some FTdx10s showed no spectrum, because YWC took them for an FTdx101. Fixed, and it works on the owner's FTdx10.</li>
                         </ul>
                         <div class="buttons">
-                            <a class="btn primary" href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.8-pre15" target="_blank" rel="noopener">⬇ Try v2.5.8-pre15</a>
+                            <a class="btn primary" href="https://github.com/mm5agm/Yaesu_Web_Control/releases/tag/v2.5.8-pre16" target="_blank" rel="noopener">⬇ Try v2.5.8-pre16</a>
                             <a class="btn" href="https://github.com/mm5agm/Yaesu_Web_Control/blob/develop/RELEASE_HISTORY.md" target="_blank" rel="noopener">Full notes</a>
                         </div>
                     </div>
