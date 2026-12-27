@@ -171,29 +171,32 @@
 
                 <div class="block feature" id="more-than-one-radio">
                     <figure>
-                        <a class="shot" href="../pictures/More_Than_One_Radio.png?v=1" target="_blank" rel="noopener">
-                            <img width="1142" height="570" src="../pictures/More_Than_One_Radio.png?v=1"
-                                alt="A red box over the YWC Radio page: RECEIVE ONLY, more than one radio is connected. It names a radio in Icom Web Control and warns that transmitting on one radio can destroy the receiver of another"
+                        <a class="shot" href="../pictures/One_Copy_Warning.png?v=1" target="_blank" rel="noopener">
+                            <img width="691" height="417" src="../pictures/One_Copy_Warning.png?v=1"
+                                alt="A red window: DANGER, you could destroy your radio. Yaesu Web Control is already running. Only one copy may run. Two buttons: Keep Yaesu Web Control, or Close it and start Icom Web Control (IC-7100)"
                                 loading="lazy">
                         </a>
-                        <figcaption class="note">The warning in YWC, with both programs on simulated radios.</figcaption>
+                        <figcaption class="note">Starting IWC for an IC-7100 while YWC is running.</figcaption>
                     </figure>
                     <div>
                         <div class="has"><span class="both">YWC + IWC</span> <span class="testing">Testing</span></div>
-                        <h3>More than one radio: all can listen, none can transmit</h3>
+                        <h3>More than one radio: a profile for each, one at a time</h3>
                         <p>
-                            Power from one radio can destroy the receiver of another through their aerials. So while a
-                            Yaesu in YWC and an Icom in IWC are both connected on one PC, neither program will
-                            transmit, and WSJT-X or a logger working through them can't either. Disconnect one
-                            and the other can transmit again.
+                            Each radio can have its own settings, memories, logs and recordings. Give each one a
+                            desktop shortcut with its name in it, such as <code>--rig-name=FT-991A</code>.
                         </p>
                         <p>
-                            It can't stop the radio's own microphone, key, foot switch or TUNE button, VOX that is
-                            already on, or a program with its own connection to the radio.
+                            Only one copy of YWC or IWC runs at a time, because two transmitters on at once could
+                            destroy a radio. Start a second and this window asks which one you want. If you change
+                            over, the first stops transmitting and closes before the other starts.
                         </p>
                         <p>
-                            New in the YWC v2.5.8-pre34 and IWC v1.7.2-pre23 test builds. Update both: an older
-                            version isn't seen. It has only been tried on simulated radios, so don't rely on it yet.
+                            Power from one radio can still damage another through their aerials, even when no
+                            program is using it, so disconnect the aerial from a radio you aren't using.
+                        </p>
+                        <p>
+                            New in the YWC v2.5.8-pre35 and IWC v1.7.2-pre24 test builds. If you have both
+                            programs, update both. It has only been tried on simulated radios so far.
                         </p>
                         <p>
                             Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/more-than-one-radio.html" target="_blank" rel="noopener">YWC</a> |
@@ -1376,7 +1379,7 @@
                         <tr><td>TX timeout warning</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Transmit stops on a high SWR (test build)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>High SWR and ALC alerts, whatever program keyed the radio</td><td>✓</td><td>✓</td></tr>
-                        <tr><td>No transmitting while more than one radio is connected</td><td>Testing</td><td>Testing</td></tr>
+                        <tr><td>A profile for each radio, one copy running at a time</td><td>Testing</td><td>Testing</td></tr>
                         <tr><td>Tested on a dummy load</td><td>✓ (FTdx101MP)</td><td>✓ (IC-7300 MkII)</td></tr>
                         <tr class="section"><td colspan="3"><strong>Getting started and help</strong></td></tr>
                         <tr><td>Setup wizard</td><td>✓</td><td>✓</td></tr>
