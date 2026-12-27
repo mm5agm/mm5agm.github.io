@@ -169,6 +169,35 @@
                     </div>
                 </div>
 
+                <div class="block feature" id="setup-check">
+                    <figure>
+                        <a class="shot" href="../pictures/Radio_Setup_Check.png?v=1" target="_blank" rel="noopener">
+                            <img width="1050" height="533" src="../pictures/Radio_Setup_Check.png?v=1"
+                                alt="Radio Setup Check in YWC: 1 setting needs changing. DATA MOD SOURCE is REAR, OK. REAR SELECT is DATA and needs changing, with a button Set it for me: USB. Filter width in the data mode is 3500 Hz, OK"
+                                loading="lazy">
+                        </a>
+                        <figcaption class="note">The check in YWC, on the simulated radio.</figcaption>
+                    </figure>
+                    <div>
+                        <div class="has"><span class="both">YWC + IWC</span> <span class="testing">Testing</span></div>
+                        <h3>Radio Setup Check: is the radio ready for WSJT-X?</h3>
+                        <p>
+                            It looks at the few settings in the radio's own menus that WSJT-X needs, such as where
+                            the transmit sound comes from and the filter width. Each one that is wrong has its own
+                            <strong>Set it for me</strong> button. Checking only reads the radio, and nothing here
+                            transmits. It is in Settings, Radio, and at the end of the setup wizard.
+                        </p>
+                        <p>
+                            New in the YWC v2.5.8-pre33 and IWC v1.7.2-pre22 test builds. Only the filter part has
+                            been tried on real radios, an FTdx101MP and an IC-7300 MkII.
+                        </p>
+                        <p>
+                            Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/settings.html#radio-setup-check" target="_blank" rel="noopener">YWC</a> |
+                            <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/settings.html#radio-setup-check" target="_blank" rel="noopener">IWC</a>
+                        </p>
+                    </div>
+                </div>
+
                 <div class="block feature">
                     <figure>
                         <a class="shot" href="https://mm5agm.co.uk/Yaesu_Web_Control/" target="_blank" rel="noopener">
@@ -223,8 +252,11 @@
                         <div class="has"><span class="iwc">IWC only</span> <span class="testing">Testing</span></div>
                         <h3>Connect by network</h3>
                         <p>Use the network socket on the IC-7300 MkII or IC-9700 instead of the USB lead. IWC can
-                            find the radio for you, and the band scope is much faster. Receive only for now:
-                            transmit and the radio's audio still need USB (new in IWC v1.7.2-pre16).
+                            find the radio for you, and the band scope is much faster. The receive sound can come
+                            over the network too, with no USB lead. The IC-7300 MkII can also be set to transmit
+                            over the network: off unless you turn it on, and tried only into a dummy load
+                            (new in IWC v1.7.2-pre22).
+                            <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/network-connection.html" target="_blank" rel="noopener">Manual</a>.
                             <a href="#network">Picture</a>.</p>
                     </div>
                 </div>
@@ -1036,7 +1068,8 @@
                         <p>The radio's receive audio in the browser's speakers, and the browser's microphone into
                             the radio. In the IWC v1.7.2-pre2 test build, on Windows, with an AUDIO button on the
                             Radio and Classic pages. In IWC, speech has been sent into a dummy load but not yet on
-                            the air or from another computer, so if you try it, please say how it goes. Manual:
+                            the air or from another computer, so if you try it, please say how it goes. Tick Listen
+                            only and the browser doesn't ask for a microphone (test builds). Manual:
                             <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/remote-audio.html" target="_blank" rel="noopener">YWC</a> |
                             <a href="https://mm5agm.co.uk/Icom_Web_Control/how-to/remote-audio.html" target="_blank" rel="noopener">IWC</a></p>
                     </div>
@@ -1293,7 +1326,7 @@
                         <tr><td>JTAlert, GridTracker</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Buttons to open your logger</td><td>✓</td><td>✓</td></tr>
                         <tr class="section"><td colspan="3"><strong>Remote operation</strong></td></tr>
-                        <tr><td>Connect to the radio by network instead of USB (receive only)</td><td>—</td><td>Testing</td></tr>
+                        <tr><td>Connect to the radio by network instead of USB</td><td>—</td><td>Testing</td></tr>
                         <tr><td>Tablet or phone on your own network</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Remote audio (receive to the browser, browser mic to the radio)</td><td>✓</td><td>Testing</td></tr>
                         <tr><td>Web page password</td><td>✓</td><td>✓</td></tr>
@@ -1313,6 +1346,7 @@
                         <tr><td>Tested on a dummy load</td><td>✓ (FTdx101MP)</td><td>✓ (IC-7300 MkII)</td></tr>
                         <tr class="section"><td colspan="3"><strong>Getting started and help</strong></td></tr>
                         <tr><td>Setup wizard</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>Radio Setup Check for WSJT-X</td><td>Testing</td><td>Testing</td></tr>
                         <tr><td>User manual (online and installed)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>Diagnostics page</td><td>✓</td><td>✓</td></tr>
                     </tbody>
