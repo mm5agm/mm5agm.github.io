@@ -177,13 +177,20 @@
                                 loading="lazy">
                         </a>
                         <figcaption class="note">Starting IWC for an IC-7100 while YWC is running.</figcaption>
+                        <a class="shot" href="../pictures/New_Radio_Copy.png?v=1" target="_blank" rel="noopener">
+                            <img width="1050" height="1510" src="../pictures/New_Radio_Copy.png?v=1"
+                                alt="Set up a new radio: Icom Web Control (IC-7100). A list to copy from, tick boxes for callsign, DX spots, loggers, colours, voice control, rotator and memories, a note of what is never copied, and two buttons: Copy and continue, or Start with nothing"
+                                loading="lazy">
+                        </a>
+                        <figcaption class="note">Choosing what a new radio copies from your first one.</figcaption>
                     </figure>
                     <div>
                         <div class="has"><span class="both">YWC + IWC</span> <span class="testing">Testing</span></div>
                         <h3>More than one radio: a profile for each, one at a time</h3>
                         <p>
-                            Each radio can have its own settings, memories, logs and recordings. Give each one a
-                            desktop shortcut with its name in it, such as <code>--rig-name=FT-991A</code>.
+                            Each radio can have its own settings, memories, logs and recordings. On Windows, type a
+                            name in Settings and press Add radio, and a shortcut for it appears on the desktop. The
+                            first time you use it, you choose what to copy from a radio you have already set up.
                         </p>
                         <p>
                             Only one copy of YWC or IWC runs at a time, because two transmitters on at once could
@@ -195,8 +202,13 @@
                             program is using it, so disconnect the aerial from a radio you aren't using.
                         </p>
                         <p>
-                            New in the YWC v2.5.8-pre35 and IWC v1.7.2-pre24 test builds. If you have both
-                            programs, update both. It has only been tried on simulated radios so far.
+                            On an IC-7300 MkII, IWC can also switch on the radio's own TX Inhibit as it closes, so
+                            nothing can make it transmit until IWC next connects or you switch the radio off and on.
+                            It is off unless you turn it on, and has been tried on a real radio into a dummy load.
+                        </p>
+                        <p>
+                            In the YWC v2.5.8-pre36 and IWC v1.7.2-pre25 test builds. If you have both programs,
+                            update both. Apart from TX Inhibit, it has only been tried on simulated radios so far.
                         </p>
                         <p>
                             Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/how-to/more-than-one-radio.html" target="_blank" rel="noopener">YWC</a> |
@@ -1380,6 +1392,8 @@
                         <tr><td>Transmit stops on a high SWR (test build)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>High SWR and ALC alerts, whatever program keyed the radio</td><td>✓</td><td>✓</td></tr>
                         <tr><td>A profile for each radio, one copy running at a time</td><td>Testing</td><td>Testing</td></tr>
+                        <tr><td>Add a radio from Settings, copying settings from another</td><td>Testing</td><td>Testing</td></tr>
+                        <tr><td>Radio can't transmit while the program is closed (IC-7300 MkII)</td><td>—</td><td>Testing</td></tr>
                         <tr><td>Tested on a dummy load</td><td>✓ (FTdx101MP)</td><td>✓ (IC-7300 MkII)</td></tr>
                         <tr class="section"><td colspan="3"><strong>Getting started and help</strong></td></tr>
                         <tr><td>Setup wizard</td><td>✓</td><td>✓</td></tr>
