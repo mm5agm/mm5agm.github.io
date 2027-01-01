@@ -877,6 +877,28 @@
                     </figure>
                 </div>
 
+                <div class="block" id="cw-fast-deep">
+                    <div class="has"><span class="both">YWC + IWC (pre-release)</span></div>
+                    <h3>FAST or DEEP: two Morse decoders</h3>
+                    <p>
+                        One key in the CW Reader chooses which decoder you read. FAST is the normal one and prints
+                        straight away. DEEP is <a href="https://github.com/e04/deepcw-engine" target="_blank" rel="noopener">DeepCW</a>
+                        by e04, a neural network that reads much weaker signals with far fewer stray letters, 2 to 3
+                        seconds later. Below about 12 words per minute, or on a rough, crowded band, FAST can be the
+                        better one. In IWC, DEEP is in the Windows version only and hasn't yet been tried on a real radio.
+                        The text in the picture is a made-up example.
+                        Manual: <a href="https://mm5agm.co.uk/Yaesu_Web_Control/reference/cw-reader.html#fast-and-deep" target="_blank" rel="noopener">YWC</a> |
+                        <a href="https://mm5agm.co.uk/Icom_Web_Control/reference/cw-reader.html#fast-and-deep" target="_blank" rel="noopener">IWC</a>
+                    </p>
+                    <figure>
+                        <a class="shot" href="../pictures/CW_Reader_Fast_Deep.png" target="_blank" rel="noopener">
+                            <img width="1650" height="525" src="../pictures/CW_Reader_Fast_Deep.png"
+                                alt="The CW Reader with the FAST and DEEP key above the text: a line of broken text from FAST, a DEEP marker, then clear text from DEEP"
+                                loading="lazy">
+                        </a>
+                    </figure>
+                </div>
+
                 <div class="block feature">
                     <figure>
                         <a class="shot" href="../pictures/CW_Send.png" target="_blank" rel="noopener">
@@ -1442,6 +1464,7 @@
                         <tr><td>MOD IN (transmit audio source) without the menu</td><td>—</td><td>✓</td></tr>
                         <tr class="section"><td colspan="3"><strong>CW</strong></td></tr>
                         <tr><td>CW Reader (Morse to text, no extra hardware)</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>CW Reader FAST / DEEP key (second decoder for weak signals)</td><td>Test build (v2.5.8-pre45)</td><td>Test build, Windows (v1.7.2-pre36)</td></tr>
                         <tr><td>CW Send (type and the radio keys it)</td><td>✓</td><td>✓</td></tr>
                         <tr><td>CW window with tear-off panels</td><td>✓</td><td>✓</td></tr>
                         <tr><td>CW Paddle for remote operating</td><td>Testing</td><td>Testing</td></tr>
